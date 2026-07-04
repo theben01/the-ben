@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — BEN AND CØ</title>
+  <meta name="description" content="Learn about BEN AND CØ, Sri Lanka's trusted online marketplace." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-jakarta bg-white min-h-screen flex flex-col">
+
+<div id="toast-container"></div>
+
+<!-- Header -->
+<header id="site-header" class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="nav-inner" class="flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-1.5 flex-shrink-0" aria-label="BEN AND CØ Home">
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">BEN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">AND CØ</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Home</a>
+        <a href="products.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Shop</a>
+        <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Sellers</a>
+        <a href="about.html" class="text-sm font-semibold text-brand-blue transition-colors">About</a>
+        <a href="contact.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="cart.html" class="relative p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="btn-login" class="hidden sm:flex items-center gap-2 border border-brand-blue text-brand-blue rounded-full px-4 py-2 text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Login
+        </a>
+        <div id="user-menu" class="hidden relative">
+          <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-2 py-1.5 rounded-full hover:bg-gray-50 transition-colors">
+            <div id="user-avatar-fallback" class="w-8 h-8 rounded-full bg-brand-blue text-white text-sm font-bold flex items-center justify-center">U</div>
+            <span id="user-name" class="text-sm font-semibold text-brand-dark max-w-[100px] truncate hidden sm:block">User</span>
+          </button>
+          <div id="user-dropdown">
+            <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">My Profile</a>
+            <div class="border-t border-gray-100 mt-1 pt-1">
+              <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition-colors">Sign Out</button>
+            </div>
+          </div>
+        </div>
+        <button id="hamburger" class="lg:hidden p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav">
+    <div class="border-t border-gray-100 bg-white px-4 py-4 flex flex-col gap-1">
+      <a href="index.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Home</a>
+      <a href="products.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Shop</a>
+      <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Sellers</a>
+      <a href="about.html" class="text-sm font-semibold text-brand-blue py-2 px-3 rounded-lg">About</a>
+      <a href="contact.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1">
+
+<!-- Hero -->
+<section class="hero-gradient py-20 sm:py-28 px-4 text-center">
+  <div class="max-w-3xl mx-auto">
+    <p class="section-label">Our Story</p>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-brand-dark leading-tight mb-6">
+      Building Sri Lanka's<br/><span class="text-brand-blue">Digital Marketplace</span>
+    </h1>
+    <p class="text-lg text-brand-muted max-w-2xl mx-auto">
+      BEN AND CØ was founded with a simple mission: make online shopping in Sri Lanka trustworthy, easy, and accessible to everyone.
+    </p>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="py-16 sm:py-20 px-4">
+  <div class="max-w-4xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="section-label">Why We Started</p>
+        <h2 class="text-3xl font-extrabold text-brand-dark mb-4">Trust Was Missing</h2>
+        <p class="text-brand-muted leading-relaxed mb-4">
+          We noticed a gap in Sri Lanka's eCommerce landscape — buyers were hesitant to shop online due to concerns about product quality, seller reliability, and payment security. Sellers, especially small local businesses, struggled to reach customers online.
+        </p>
+        <p class="text-brand-muted leading-relaxed mb-4">
+          BEN AND CØ bridges this gap by verifying every seller, ensuring secure payments with SSL encryption, and offering Cash on Delivery islandwide. We believe in supporting local Sri Lankan businesses while giving buyers the confidence to shop online.
+        </p>
+        <p class="text-brand-muted leading-relaxed">
+          From our headquarters in Valaichchenai, we're building a marketplace that serves all 25 districts of Sri Lanka — connecting local sellers with buyers across the island.
+        </p>
+      </div>
+      <div class="bg-blue-50 rounded-3xl p-10 text-center">
+        <p class="text-8xl mb-6">🇱🇰</p>
+        <h3 class="text-2xl font-extrabold text-brand-dark mb-3">Proudly Sri Lankan</h3>
+        <p class="text-brand-muted text-sm">Born in Valaichchenai, serving all 25 districts</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="py-16 sm:py-20 px-4 bg-brand-light">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-label">What Drives Us</p>
+      <h2 class="section-title">Our Core Values</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-8 text-center">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        </div>
+        <h3 class="font-bold text-brand-dark text-lg mb-2">Trust &amp; Safety</h3>
+        <p class="text-sm text-brand-muted">Every seller is verified. Every transaction is secured with 256-bit SSL encryption.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-8 text-center">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="font-bold text-brand-dark text-lg mb-2">Local First</h3>
+        <p class="text-sm text-brand-muted">We prioritize Sri Lankan sellers and products, helping local businesses grow.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-8 text-center">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3 class="font-bold text-brand-dark text-lg mb-2">Customer Happiness</h3>
+        <p class="text-sm text-brand-muted">Easy returns, responsive support, and a seamless shopping experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-16 sm:py-20 px-4">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-label">Got Questions?</p>
+      <h2 class="section-title">Frequently Asked</h2>
+    </div>
+    <div class="space-y-4" id="faq-container">
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-brand-dark text-sm">How does Cash on Delivery work?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-brand-muted leading-relaxed border-t border-gray-50 pt-4">
+          Simply select "Cash on Delivery" at checkout. Pay the delivery agent when your order arrives at your doorstep. No upfront payment required.
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-brand-dark text-sm">How long does delivery take?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-brand-muted leading-relaxed border-t border-gray-50 pt-4">
+          We deliver across Sri Lanka within 2-5 business days. Colombo and Gampaha areas typically receive orders within 2 days. Remote areas may take up to 5 days.
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-brand-dark text-sm">Can I return a product?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-brand-muted leading-relaxed border-t border-gray-50 pt-4">
+          Yes! We offer a 7-day return policy for most products. Items must be unused and in original packaging. Contact our support team to initiate a return.
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-brand-dark text-sm">How do I become a seller?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-brand-muted leading-relaxed border-t border-gray-50 pt-4">
+          Fill out the seller registration form on our homepage. Our team will verify your business within 24 hours. New sellers enjoy zero commission for the first 3 months!
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden" id="shipping">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-brand-dark text-sm">What are the shipping costs?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-brand-muted leading-relaxed border-t border-gray-50 pt-4">
+          Standard shipping is Rs. 300 nationwide. Orders above Rs. 5,000 qualify for FREE delivery. Delivery to remote areas may have a small surcharge.
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden" id="returns">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-brand-dark text-sm">Is my payment information secure?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-brand-muted leading-relaxed border-t border-gray-50 pt-4">
+          Absolutely. All payments are processed with 256-bit SSL encryption. We never store your card details on our servers. For maximum security, you can also choose Cash on Delivery.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy & Terms -->
+<section id="privacy" class="py-16 px-4 bg-brand-light border-t border-gray-100">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-2xl font-extrabold text-brand-dark mb-6">Privacy Policy</h2>
+    <div class="prose prose-sm text-brand-muted max-w-none space-y-3">
+      <p>At BEN AND CØ, we take your privacy seriously. This policy outlines how we collect, use, and protect your personal information.</p>
+      <h4 class="font-bold text-brand-dark">Information We Collect</h4>
+      <p>We collect information you provide directly (name, email, address, phone) and automatically (IP address, browser type, device information) to improve your shopping experience.</p>
+      <h4 class="font-bold text-brand-dark">How We Use Your Data</h4>
+      <p>Your data is used to process orders, communicate with you, improve our services, and ensure platform security. We never sell your personal information to third parties.</p>
+      <h4 class="font-bold text-brand-dark">Data Security</h4>
+      <p>All data is transmitted using 256-bit SSL encryption. We use Firebase Authentication and Firestore, which comply with industry security standards including SOC 2 Type II certification.</p>
+    </div>
+  </div>
+</section>
+
+<section id="terms" class="py-16 px-4 bg-white border-t border-gray-100">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-2xl font-extrabold text-brand-dark mb-6">Terms of Service</h2>
+    <div class="prose prose-sm text-brand-muted max-w-none space-y-3">
+      <p>By using BEN AND CØ, you agree to these terms. Please read them carefully.</p>
+      <h4 class="font-bold text-brand-dark">Account Registration</h4>
+      <p>You must provide accurate information when creating an account. You are responsible for maintaining the confidentiality of your account credentials.</p>
+      <h4 class="font-bold text-brand-dark">Orders &amp; Payments</h4>
+      <p>All orders are subject to availability and confirmation. Prices are listed in Sri Lankan Rupees (LKR) and include applicable taxes unless stated otherwise.</p>
+      <h4 class="font-bold text-brand-dark">Returns &amp; Refunds</h4>
+      <p>Products may be returned within 7 days of delivery if unused and in original packaging. Refunds are processed within 5-7 business days.</p>
+      <h4 class="font-bold text-brand-dark">Seller Obligations</h4>
+      <p>Sellers must provide accurate product descriptions, fulfill orders promptly, and maintain quality standards. BEN AND CØ reserves the right to remove sellers who violate these terms.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-brand-dark text-gray-400 text-sm py-14 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-12">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-1.5 mb-4">
+          <span class="text-xl font-extrabold tracking-tight text-white">BEN</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none"><polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+          <span class="text-xl font-extrabold tracking-tight text-white">AND CØ</span>
+        </div>
+        <p class="text-xs text-gray-500 leading-relaxed max-w-[180px]">Sri Lanka's trusted online marketplace.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Contact</h4>
+        <ul class="space-y-2.5">
+          <li><a href="mailto:thebenandco@gmail.com" class="hover:text-white transition-colors">thebenandco@gmail.com</a></li>
+          <li><a href="tel:+94710791290" class="hover:text-white transition-colors">+94 71 079 1290</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Legal</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="#terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Company</h4>
+        <ul class="space-y-2.5">
+          <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="sellers.html" class="hover:text-white transition-colors">Sell With Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-gray-600">&copy; 2025 BEN AND CØ. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { logoutUser, onAuthChange } from './js/auth.js';
+  import { showToast } from './js/main.js';
+
+  window.toggleFaq = function(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('svg');
+    const isHidden = answer.classList.contains('hidden');
+    answer.classList.toggle('hidden');
+    icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    icon.style.transition = 'transform 0.2s';
+  };
+
+  window.handleLogout = async () => {
+    try { await logoutUser(); } catch (err) { showToast('Failed to sign out', 'error'); }
+  };
+
+  onAuthChange(() => {});
+</script>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

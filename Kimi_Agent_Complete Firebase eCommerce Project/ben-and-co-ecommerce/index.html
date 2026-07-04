@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEN AND CØ — Sri Lanka's Trusted Marketplace</title>
+  <meta name="description" content="Sri Lanka's most trusted online marketplace — local sellers, genuine products, island-wide delivery." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-jakarta">
+
+<!-- Page Loader -->
+<div id="page-loader" class="page-loader">
+  <div class="flex flex-col items-center gap-4">
+    <div class="spinner"></div>
+    <p class="text-sm font-semibold text-brand-muted">Loading BEN AND CØ...</p>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- ================================================
+     STICKY NAVIGATION
+     ================================================ -->
+<header id="site-header" class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="nav-inner" class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-1.5 flex-shrink-0" aria-label="BEN AND CØ Home">
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">BEN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">AND CØ</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-semibold text-brand-blue transition-colors">Home</a>
+        <a href="products.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Shop</a>
+        <a href="products.html?deals=true" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Deals</a>
+        <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Sellers</a>
+        <a href="about.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">About</a>
+        <a href="contact.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Contact</a>
+        <a href="admin.html" id="admin-nav-link" class="hidden text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Admin</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search Icon (mobile) -->
+        <a href="products.html" class="lg:hidden p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="relative p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" style="display:none">0</span>
+        </a>
+
+        <!-- Login Button -->
+        <a href="login.html" id="btn-login" class="hidden sm:flex items-center gap-2 border border-brand-blue text-brand-blue rounded-full px-4 py-2 text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Login
+        </a>
+
+        <!-- User Menu (when logged in) -->
+        <div id="user-menu" class="hidden relative">
+          <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-2 py-1.5 rounded-full hover:bg-gray-50 transition-colors">
+            <img id="user-avatar" src="" alt="" class="w-8 h-8 rounded-full object-cover hidden" />
+            <div id="user-avatar-fallback" class="w-8 h-8 rounded-full bg-brand-blue text-white text-sm font-bold flex items-center justify-center">U</div>
+            <span id="user-name" class="text-sm font-semibold text-brand-dark max-w-[100px] truncate hidden sm:block">User</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="user-dropdown">
+            <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              My Profile
+            </a>
+            <a href="orders.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              My Orders
+            </a>
+            <div class="border-t border-gray-100 mt-1 pt-1">
+              <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="hamburger" class="lg:hidden p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Menu" aria-expanded="false">
+          <svg id="ham-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-nav">
+    <div class="border-t border-gray-100 bg-white px-4 py-4 flex flex-col gap-1">
+      <a href="index.html" class="text-sm font-semibold text-brand-blue py-2 px-3 rounded-lg">Home</a>
+      <a href="products.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Shop</a>
+      <a href="products.html?deals=true" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Deals</a>
+      <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Sellers</a>
+      <a href="about.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">About</a>
+      <a href="contact.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Contact</a>
+      <a href="admin.html" id="mobile-admin-link" class="hidden text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Admin</a>
+      <div class="border-t border-gray-100 mt-2 pt-2" id="mobile-login-btn">
+        <a href="login.html" class="flex items-center gap-2 text-sm font-semibold text-brand-blue py-2 px-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Login / Sign Up
+        </a>
+      </div>
+      <div id="mobile-user-links" class="hidden border-t border-gray-100 mt-2 pt-2">
+        <a href="profile.html" class="flex items-center gap-2 text-sm font-semibold text-brand-dark hover:text-brand-blue py-2 px-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          My Profile
+        </a>
+        <button onclick="handleLogout()" class="flex items-center gap-2 text-sm font-semibold text-red-500 py-2 px-3 w-full text-left">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================================================
+     HERO SECTION
+     ================================================ -->
+<section class="hero-gradient py-20 sm:py-28 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="inline-flex items-center gap-2 bg-blue-50 text-brand-blue text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 border border-blue-100">
+      <span class="text-base">🇱🇰</span> Sri Lanka's #1 Online Marketplace
+    </p>
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-brand-dark leading-[1.05] mb-6">
+      TRUSTED SHOPPING,<br class="hidden sm:block" />
+      <span class="text-brand-blue">SIMPLIFIED.</span>
+    </h1>
+    <p class="text-xl text-brand-muted font-medium mb-10 max-w-xl mx-auto">
+      Sri Lanka's most trusted online marketplace — local sellers, genuine products, island-wide delivery.
+    </p>
+    <a href="products.html" class="inline-block bg-brand-blue text-white px-10 py-4 rounded-full font-semibold text-base hover:scale-105 hover:bg-brand-electric transition-all duration-200 shadow-lg shadow-blue-200 mb-12 cursor-pointer">
+      SHOP NOW →
+    </a>
+
+    <!-- Search Bar -->
+    <div class="relative max-w-2xl mx-auto">
+      <div class="flex items-center bg-white border-2 border-brand-blue rounded-full shadow-lg overflow-hidden focus-within:shadow-xl focus-within:border-brand-electric transition-all duration-200">
+        <div class="pl-5 pr-3 flex-shrink-0 pointer-events-none">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <input id="search-input" type="text" placeholder="Search products, brands, categories..." class="flex-1 py-4 pr-2 text-sm text-brand-body placeholder-brand-muted bg-transparent font-medium" aria-label="Search products" />
+        <button onclick="doSearch()" class="bg-brand-blue text-white px-6 py-4 font-semibold text-sm rounded-r-full hover:bg-brand-electric transition-colors duration-200 flex-shrink-0 cursor-pointer">Search</button>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mt-5">
+      <span class="text-xs text-brand-muted font-medium">Popular:</span>
+      <a href="products.html?q=samsung" class="text-xs text-brand-blue hover:underline font-medium">Samsung phones</a>
+      <a href="products.html?q=ceylon+tea" class="text-xs text-brand-blue hover:underline font-medium">Ceylon tea</a>
+      <a href="products.html?q=batik" class="text-xs text-brand-blue hover:underline font-medium">Batik fabric</a>
+      <a href="products.html?q=rice+cooker" class="text-xs text-brand-blue hover:underline font-medium">Rice cookers</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     SHOP BY CATEGORY
+     ================================================ -->
+<section id="categories" class="py-16 sm:py-20 px-4 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-label">Browse</p>
+      <h2 class="section-title">SHOP BY CATEGORY</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <a href="products.html?cat=Electronics" class="cat-card bg-white shadow-md hover:shadow-xl rounded-2xl p-8 text-center border border-gray-100 block">
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-brand-dark mb-1">Electronics</h3>
+        <p class="text-sm text-brand-muted">Phones, laptops &amp; more</p>
+      </a>
+      <a href="products.html?cat=Home+Goods" class="cat-card bg-white shadow-md hover:shadow-xl rounded-2xl p-8 text-center border border-gray-100 block">
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.5"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5Z"/><path d="M9 21V12h6v9"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-brand-dark mb-1">Home Goods</h3>
+        <p class="text-sm text-brand-muted">Furniture, decor &amp; kitchen</p>
+      </a>
+      <a href="products.html?cat=Fashion" class="cat-card bg-white shadow-md hover:shadow-xl rounded-2xl p-8 text-center border border-gray-100 block">
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.5"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23Z"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-brand-dark mb-1">Fashion</h3>
+        <p class="text-sm text-brand-muted">Clothing, shoes &amp; accessories</p>
+      </a>
+      <a href="products.html?cat=Local+Specialties" class="cat-card bg-white shadow-md hover:shadow-xl rounded-2xl p-8 text-center border border-gray-100 block">
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-brand-dark mb-1">Local Specialties</h3>
+        <p class="text-sm text-brand-muted">Sri Lankan crafts &amp; produce</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     HOT DEALS
+     ================================================ -->
+<section id="deals" class="py-16 sm:py-20 px-4 bg-brand-light">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <p class="section-label">Limited Time</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">HOT DEALS 🔥</h2>
+      </div>
+      <a href="products.html?deals=true" class="text-sm font-semibold text-brand-blue hover:text-brand-electric hover:underline transition-colors">See All →</a>
+    </div>
+    <!-- Loading Skeleton -->
+    <div id="deals-loading" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-3/4 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-2/3 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hidden sm:block"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-3/4 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hidden sm:block"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-2/3 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+    </div>
+    <!-- Products Grid -->
+    <div id="deals-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 hidden"></div>
+  </div>
+</section>
+
+<!-- ================================================
+     FEATURED SELLERS
+     ================================================ -->
+<section class="py-16 sm:py-20 px-4 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-label">Trusted Partners</p>
+      <h2 class="section-title">FEATURED SELLERS</h2>
+      <p class="text-brand-muted mt-3 max-w-lg mx-auto text-sm">Every seller is verified and rated by real buyers across Sri Lanka.</p>
+    </div>
+    <div id="sellers-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+    <div class="text-center mt-10">
+      <a href="sellers.html" class="btn-primary btn-sm inline-flex">View All Sellers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     SELLER PORTAL / DATABASE SECTION
+     ================================================ -->
+<section id="database" class="py-16 sm:py-20 px-4 bg-brand-light">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <p class="section-label">Seller Portal</p>
+      <h2 class="section-title">Join Our Database</h2>
+      <p class="text-brand-muted mt-3 max-w-lg mx-auto text-sm">Register your business, list your products, and reach thousands of buyers across Sri Lanka.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-14">
+      <div class="db-card text-center bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <div class="text-3xl font-extrabold text-brand-blue mb-1" id="stat-sellers">1,200+</div>
+        <div class="text-sm text-brand-muted font-medium">Registered Sellers</div>
+      </div>
+      <div class="db-card text-center bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <div class="text-3xl font-extrabold text-brand-blue mb-1" id="stat-products">45,000+</div>
+        <div class="text-sm text-brand-muted font-medium">Products Listed</div>
+      </div>
+      <div class="db-card text-center bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <div class="text-3xl font-extrabold text-brand-blue mb-1">25+</div>
+        <div class="text-sm text-brand-muted font-medium">Districts Covered</div>
+      </div>
+      <div class="db-card text-center bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <div class="text-3xl font-extrabold text-brand-blue mb-1">98%</div>
+        <div class="text-sm text-brand-muted font-medium">Seller Satisfaction</div>
+      </div>
+    </div>
+
+    <!-- Two column: Register form + How it works -->
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <!-- Register Form -->
+      <div class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-blue-50 overflow-hidden">
+        <div class="bg-brand-blue px-8 py-6 text-white">
+          <h3 class="text-xl font-extrabold mb-1">Register as a Seller</h3>
+          <p class="text-blue-100 text-sm">Start selling to Sri Lanka in minutes</p>
+        </div>
+        <div class="px-8 py-7">
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Business / Shop Name *</label>
+            <input type="text" id="seller-name" placeholder="e.g. Amara Traders" class="input-field no-icon" required />
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Contact Email *</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input type="email" id="seller-email" placeholder="seller@example.com" class="input-field" required />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Phone Number</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8a16 16 0 0 0 6.29 6.29l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <input type="tel" id="seller-phone" placeholder="+94 7X XXX XXXX" class="input-field" />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Category *</label>
+            <select id="seller-category" class="input-field no-icon" required>
+              <option value="">Select your product category</option>
+              <option>Electronics</option>
+              <option>Fashion &amp; Clothing</option>
+              <option>Home Goods</option>
+              <option>Local Specialties</option>
+              <option>Food &amp; Beverages</option>
+              <option>Health &amp; Beauty</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">District *</label>
+            <select id="seller-district" class="input-field no-icon" required>
+              <option value="">Select your district</option>
+              <option>Colombo</option><option>Gampaha</option><option>Kalutara</option>
+              <option>Kandy</option><option>Matale</option><option>Nuwara Eliya</option>
+              <option>Galle</option><option>Matara</option><option>Hambantota</option>
+              <option>Jaffna</option><option>Kilinochchi</option><option>Mannar</option>
+              <option>Vavuniya</option><option>Mullaitivu</option><option>Batticaloa</option>
+              <option>Ampara</option><option>Trincomalee</option><option>Kurunegala</option>
+              <option>Puttalam</option><option>Anuradhapura</option><option>Polonnaruwa</option>
+              <option>Badulla</option><option>Monaragala</option><option>Ratnapura</option>
+              <option>Kegalle</option>
+            </select>
+          </div>
+          <button onclick="handleSellerRegister()" id="seller-register-btn" class="btn-primary">Register My Business →</button>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div>
+        <h3 class="text-xl font-extrabold text-brand-dark mb-8">How It Works</h3>
+        <div class="space-y-6">
+          <div class="flex gap-5 items-start">
+            <div class="w-12 h-12 bg-brand-blue rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-extrabold text-lg">1</div>
+            <div>
+              <h4 class="font-bold text-brand-dark mb-1">Register Your Business</h4>
+              <p class="text-sm text-brand-muted">Fill out the form with your business details. Verification takes less than 24 hours.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="w-12 h-12 bg-brand-blue rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-extrabold text-lg">2</div>
+            <div>
+              <h4 class="font-bold text-brand-dark mb-1">List Your Products</h4>
+              <p class="text-sm text-brand-muted">Add your products with photos, descriptions, and pricing through our simple dashboard.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="w-12 h-12 bg-brand-blue rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-extrabold text-lg">3</div>
+            <div>
+              <h4 class="font-bold text-brand-dark mb-1">Start Receiving Orders</h4>
+              <p class="text-sm text-brand-muted">Buyers across Sri Lanka find your products. You pack, we help coordinate delivery.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start">
+            <div class="w-12 h-12 bg-brand-gold rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-extrabold text-lg">✓</div>
+            <div>
+              <h4 class="font-bold text-brand-dark mb-1">Get Paid Securely</h4>
+              <p class="text-sm text-brand-muted">Payments are deposited directly to your bank account within 3–5 business days.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 p-5 bg-blue-50 rounded-2xl border border-blue-100">
+          <p class="text-sm font-semibold text-brand-blue mb-1">🎉 Zero Commission for First 3 Months</p>
+          <p class="text-xs text-brand-muted">New sellers keep 100% of their earnings for the first 90 days. No hidden fees.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     TRUST BADGES
+     ================================================ -->
+<section id="about" class="py-14 px-4 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-label">Why BEN AND CØ</p>
+      <h2 class="section-title">Shop with Confidence</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 class="font-semibold text-base text-brand-dark">Secure Payments</h3>
+        <p class="text-sm text-brand-muted">256-bit SSL encryption</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <h3 class="font-semibold text-base text-brand-dark">COD Available</h3>
+        <p class="text-sm text-brand-muted">Pay on delivery islandwide</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="font-semibold text-base text-brand-dark">Local Sellers</h3>
+        <p class="text-sm text-brand-muted">Supporting local businesses</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="1.8"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="1"/><circle cx="12" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg>
+        </div>
+        <h3 class="font-semibold text-base text-brand-dark">Fast Delivery</h3>
+        <p class="text-sm text-brand-muted">2–5 day island-wide delivery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer id="contact" class="bg-brand-dark text-gray-400 text-sm py-14 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-12">
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-1.5 mb-4">
+          <span class="text-xl font-extrabold tracking-tight text-white">BEN</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none"><polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+          <span class="text-xl font-extrabold tracking-tight text-white">AND CØ</span>
+        </div>
+        <p class="text-xs text-gray-500 leading-relaxed max-w-[180px]">Sri Lanka's trusted online marketplace, connecting you with verified local sellers.</p>
+      </div>
+      <!-- Contact -->
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Contact</h4>
+        <ul class="space-y-2.5">
+          <li><a href="mailto:thebenandco@gmail.com" class="hover:text-white transition-colors">thebenandco@gmail.com</a></li>
+          <li><a href="tel:+94710791290" class="hover:text-white transition-colors">+94 71 079 1290</a></li>
+          <li><span class="text-gray-600 text-xs leading-relaxed">Hairath Road, Valaichchenai 4,<br/>Sri Lanka</span></li>
+        </ul>
+      </div>
+      <!-- Help -->
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Help &amp; Support</h4>
+        <ul class="space-y-2.5">
+          <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="about.html#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          <li><a href="about.html#returns" class="hover:text-white transition-colors">Returns</a></li>
+          <li><a href="about.html#shipping" class="hover:text-white transition-colors">Shipping Info</a></li>
+        </ul>
+      </div>
+      <!-- Legal -->
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Legal</h4>
+        <ul class="space-y-2.5">
+          <li><a href="about.html#privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="about.html#terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+      <!-- Company -->
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Company</h4>
+        <ul class="space-y-2.5">
+          <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="sellers.html" class="hover:text-white transition-colors">Sell With Us</a></li>
+          <li><a href="contact.html" class="hover:text-white transition-colors">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-gray-600">&copy; 2025 BEN AND CØ. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-gray-500 hover:text-white transition-colors" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" class="text-gray-500 hover:text-white transition-colors" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="text-gray-500 hover:text-white transition-colors" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================
+     SCRIPTS
+     ================================================ -->
+<script type="module">
+  import { logoutUser, onAuthChange } from './js/auth.js';
+  import { addToCart } from './js/cart.js';
+  import { fetchHotDeals, fetchProduct, formatPrice, seedProducts } from './js/products.js';
+  import {
+    db, collection, addDoc, serverTimestamp, getDocs
+  } from './js/firebase.js';
+  import { showToast } from './js/main.js';
+
+  // ── Expose logout handler ──
+  window.handleLogout = async () => {
+    try {
+      await logoutUser();
+    } catch (err) {
+      showToast('Failed to sign out', 'error');
+    }
+  };
+
+  // ── Auth state UI updates ──
+  onAuthChange((user, profile, isAdmin) => {
+    const mobileLoginBtn = document.getElementById('mobile-login-btn');
+    const mobileUserLinks = document.getElementById('mobile-user-links');
+    const mobileAdminLink = document.getElementById('mobile-admin-link');
+
+    if (user) {
+      if (mobileLoginBtn) mobileLoginBtn.classList.add('hidden');
+      if (mobileUserLinks) mobileUserLinks.classList.remove('hidden');
+      if (mobileAdminLink) {
+        if (isAdmin) mobileAdminLink.classList.remove('hidden');
+        else mobileAdminLink.classList.add('hidden');
+      }
+    } else {
+      if (mobileLoginBtn) mobileLoginBtn.classList.remove('hidden');
+      if (mobileUserLinks) mobileUserLinks.classList.add('hidden');
+      if (mobileAdminLink) mobileAdminLink.classList.add('hidden');
+    }
+  });
+
+  // ── Search handler ──
+  window.doSearch = function() {
+    const q = document.getElementById('search-input').value.trim();
+    if (!q) { showToast('Please enter a search term!', 'info'); return; }
+    window.location.href = `products.html?q=${encodeURIComponent(q)}`;
+  };
+
+  // Enter key on search
+  document.getElementById('search-input')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  // ── Load and render hot deals ──
+  async function loadDeals() {
+    try {
+      const deals = await fetchHotDeals(8);
+      const grid = document.getElementById('deals-grid');
+      const loading = document.getElementById('deals-loading');
+
+      if (!grid) return;
+
+      if (deals.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-brand-muted py-8">No deals available right now. Check back soon!</p>';
+      } else {
+        grid.innerHTML = deals.map(p => `
+          <div class="prod-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 cursor-pointer animate-fade-in">
+            <a href="product.html?id=${p.id}" class="block">
+              <div class="bg-blue-50 h-44 flex items-center justify-center text-6xl">${p.emoji || '📦'}</div>
+            </a>
+            <div class="p-5">
+              <span class="text-xs font-bold text-brand-blue bg-blue-50 px-2 py-0.5 rounded-full">${p.badge || 'HOT'}</span>
+              <a href="product.html?id=${p.id}" class="block">
+                <h3 class="font-semibold text-brand-dark mt-2 mb-1 text-sm hover:text-brand-blue transition-colors">${p.name}</h3>
+              </a>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="font-extrabold text-brand-dark">${formatPrice(p.price)}</span>
+                ${p.originalPrice ? `<span class="text-xs text-slate-400 line-through">${formatPrice(p.originalPrice)}</span>` : ''}
+              </div>
+              <button onclick="handleAddToCart('${p.id}')" class="w-full bg-brand-blue text-white text-xs font-bold py-2.5 rounded-xl hover:bg-brand-electric transition-colors flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (loading) loading.classList.add('hidden');
+      grid.classList.remove('hidden');
+    } catch (err) {
+      console.error('Failed to load deals:', err);
+      showToast('Failed to load deals', 'error');
+    }
+  }
+
+  // ── Add to cart handler ──
+  window.handleAddToCart = async (productId) => {
+    try {
+      // Check cache first
+      const product = seedProducts.find(p => p.id === productId);
+      if (product) {
+        await addToCart({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.emoji || '📦',
+          sellerName: product.sellerName || ''
+        });
+        return;
+      }
+      // Otherwise fetch from Firestore
+      const fetched = await fetchProduct(productId);
+      if (fetched) {
+        await addToCart({
+          id: fetched.id,
+          name: fetched.name,
+          price: fetched.price,
+          image: fetched.emoji || fetched.images?.[0] || '📦',
+          sellerName: fetched.sellerName || ''
+        });
+      }
+    } catch (err) {
+      console.error('Add to cart error:', err);
+      showToast('Failed to add to cart', 'error');
+    }
+  };
+
+  // ── Load featured sellers ──
+  async function loadFeaturedSellers() {
+    try {
+      const snap = await getDocs(collection(db, 'sellers'));
+      const grid = document.getElementById('sellers-grid');
+      if (!grid) return;
+
+      let sellers = [];
+      if (!snap.empty) {
+        sellers = snap.docs.map(d => ({ id: d.id, ...d.data() })).slice(0, 6);
+      }
+
+      // Fallback to static seed sellers
+      if (sellers.length === 0) {
+        sellers = [
+          { name: 'TechZone Colombo', category: 'Electronics', location: 'Colombo', rating: 4.9, products: 145, emoji: '💻', verified: true, badge: 'Top Seller' },
+          { name: 'Sari Palace', category: 'Fashion', location: 'Kandy', rating: 4.8, products: 89, emoji: '👗', verified: true, badge: 'Trending' },
+          { name: 'Ceylon Organics', category: 'Local Specialties', location: 'Matale', rating: 5.0, products: 34, emoji: '🌿', verified: true, badge: '5 Stars' },
+          { name: 'Batik & Beyond', category: 'Fashion', location: 'Colombo', rating: 4.9, products: 112, emoji: '🎨', verified: true, badge: 'Top Seller' },
+          { name: 'Home Nest LK', category: 'Home Goods', location: 'Gampaha', rating: 4.7, products: 203, emoji: '🏠', verified: true, badge: null },
+          { name: 'Spice Route LK', category: 'Local Specialties', location: 'Ampara', rating: 4.8, products: 28, emoji: '🌶', verified: true, badge: 'Local Gem' },
+        ];
+      }
+
+      grid.innerHTML = sellers.map(s => `
+        <div class="seller-card bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden cursor-pointer">
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 h-28 flex items-center justify-center text-5xl relative">
+            ${s.emoji || '🏪'}
+            ${s.badge ? `<span class="absolute top-3 right-3 bg-brand-blue text-white text-[10px] font-bold px-2 py-1 rounded-full">${s.badge}</span>` : ''}
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-brand-dark">${s.name}</h3>
+                <p class="text-xs text-brand-muted">${s.category || ''} · ${s.location || ''}</p>
+              </div>
+              ${s.verified ? `<span class="bg-green-50 text-green-600 text-[10px] font-bold px-2 py-1 rounded-full border border-green-100 flex items-center gap-1">✓ Verified</span>` : ''}
+            </div>
+            <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-50">
+              <div class="flex items-center gap-1">
+                <span class="text-yellow-400 text-sm">★</span>
+                <span class="text-sm font-bold text-brand-dark">${s.rating ?? '—'}</span>
+              </div>
+              <span class="text-xs text-brand-muted">${s.products ?? 0} products</span>
+              <a href="products.html?seller=${encodeURIComponent(s.name || '')}" class="text-xs font-semibold text-brand-blue hover:underline">Visit →</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      console.error('Failed to load sellers:', err);
+    }
+  }
+
+  // ── Seller registration ──
+  window.handleSellerRegister = async () => {
+    const name = document.getElementById('seller-name').value.trim();
+    const email = document.getElementById('seller-email').value.trim();
+    const phone = document.getElementById('seller-phone').value.trim();
+    const category = document.getElementById('seller-category').value;
+    const district = document.getElementById('seller-district').value;
+
+    if (!name || !email || !category || !district) {
+      showToast('Please fill all required fields!', 'error');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('seller-register-btn');
+    btn.textContent = 'Registering...';
+    btn.disabled = true;
+
+    try {
+      await addDoc(collection(db, 'sellerApplications'), {
+        businessName: name,
+        email,
+        phone,
+        category,
+        district,
+        status: 'pending',
+        createdAt: serverTimestamp()
+      });
+      showToast(`${name} registered! We'll verify within 24 hours 🎉`, 'success');
+      document.getElementById('seller-name').value = '';
+      document.getElementById('seller-email').value = '';
+      document.getElementById('seller-phone').value = '';
+      document.getElementById('seller-category').value = '';
+      document.getElementById('seller-district').value = '';
+    } catch (err) {
+      console.error('Seller registration error:', err);
+      showToast('Registration failed. Please try again.', 'error');
+    } finally {
+      btn.textContent = 'Register My Business →';
+      btn.disabled = false;
+    }
+  };
+
+  // ── Initialize ──
+  loadDeals();
+  loadFeaturedSellers();
+</script>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

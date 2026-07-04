@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions ──
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isValidUserDoc() {
+      return request.resource.data.keys().hasAll(['uid', 'email']) &&
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // ── Users Collection ──
+    match /users/{userId} {
+      // Anyone can read (for seller profiles, etc.)
+      allow read: if true;
+      // Users can create their own doc; admins can create any
+      allow create: if isOwner(userId) || isAdmin();
+      // Users can update their own profile; admins can update any
+      allow update: if isOwner(userId) || isAdmin();
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+
+    // ── Products Collection ──
+    match /products/{productId} {
+      // Public read access
+      allow read: if true;
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ── Orders Collection ──
+    match /orders/{orderId} {
+      // Users can read their own orders; admins can read all
+      allow read: if isAuthenticated() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+      // Authenticated users can create orders
+      allow create: if isAuthenticated();
+      // Users can update their own orders; admins can update any
+      allow update: if isAuthenticated() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+
+    // ── Carts Collection ──
+    match /carts/{userId} {
+      // Users can only read/write their own cart
+      allow read, write: if isOwner(userId);
+    }
+
+    // ── Sellers Collection ──
+    match /sellers/{sellerId} {
+      // Public read access
+      allow read: if true;
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ── Seller Applications Collection ──
+    match /sellerApplications/{appId} {
+      // Anyone can create (apply to be a seller)
+      allow create: if true;
+      // Admins can read and update all applications
+      allow read, update: if isAdmin();
+      // No delete
+      allow delete: if false;
+    }
+
+    // ── Contact Messages Collection ──
+    match /contactMessages/{msgId} {
+      // Anyone can create (send a message)
+      allow create: if true;
+      // Only admins can read
+      allow read: if isAdmin();
+      // Only admins can update/delete
+      allow update, delete: if isAdmin();
+    }
+
+    // ── Categories Collection (if used) ──
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Default deny ──
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

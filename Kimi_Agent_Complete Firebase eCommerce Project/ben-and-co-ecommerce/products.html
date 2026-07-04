@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — BEN AND CØ</title>
+  <meta name="description" content="Browse thousands of products from trusted Sri Lankan sellers." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-jakarta bg-brand-light">
+
+<!-- Page Loader -->
+<div id="page-loader" class="page-loader">
+  <div class="flex flex-col items-center gap-4">
+    <div class="spinner"></div>
+    <p class="text-sm font-semibold text-brand-muted">Loading products...</p>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header id="site-header" class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="nav-inner" class="flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-1.5 flex-shrink-0" aria-label="BEN AND CØ Home">
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">BEN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">AND CØ</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Home</a>
+        <a href="products.html" class="text-sm font-semibold text-brand-blue transition-colors">Shop</a>
+        <a href="products.html?deals=true" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Deals</a>
+        <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Sellers</a>
+        <a href="about.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">About</a>
+        <a href="contact.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Contact</a>
+        <a href="admin.html" id="admin-nav-link" class="hidden text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Admin</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="cart.html" class="relative p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="btn-login" class="hidden sm:flex items-center gap-2 border border-brand-blue text-brand-blue rounded-full px-4 py-2 text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Login
+        </a>
+        <div id="user-menu" class="hidden relative">
+          <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-2 py-1.5 rounded-full hover:bg-gray-50 transition-colors">
+            <img id="user-avatar" src="" alt="" class="w-8 h-8 rounded-full object-cover hidden" />
+            <div id="user-avatar-fallback" class="w-8 h-8 rounded-full bg-brand-blue text-white text-sm font-bold flex items-center justify-center">U</div>
+            <span id="user-name" class="text-sm font-semibold text-brand-dark max-w-[100px] truncate hidden sm:block">User</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="user-dropdown">
+            <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              My Profile
+            </a>
+            <a href="orders.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              My Orders
+            </a>
+            <div class="border-t border-gray-100 mt-1 pt-1">
+              <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+        <button id="hamburger" class="lg:hidden p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Menu">
+          <svg id="ham-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav">
+    <div class="border-t border-gray-100 bg-white px-4 py-4 flex flex-col gap-1">
+      <a href="index.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Home</a>
+      <a href="products.html" class="text-sm font-semibold text-brand-blue py-2 px-3 rounded-lg">Shop</a>
+      <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Sellers</a>
+      <a href="about.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">About</a>
+      <a href="contact.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 hover:text-brand-blue py-2 px-3 rounded-lg transition-colors">Contact</a>
+      <div id="mobile-login-btn"><a href="login.html" class="flex items-center gap-2 text-sm font-semibold text-brand-blue py-2 px-3">Login</a></div>
+      <div id="mobile-user-links" class="hidden">
+        <a href="profile.html" class="flex items-center gap-2 text-sm font-semibold text-brand-dark hover:text-brand-blue py-2 px-3">My Profile</a>
+        <button onclick="handleLogout()" class="flex items-center gap-2 text-sm font-semibold text-red-500 py-2 px-3 w-full text-left">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- Page Header -->
+<section class="bg-white border-b border-gray-100 py-10 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="section-label">Browse Products</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark" id="page-title">All Products</h1>
+        <p class="text-sm text-brand-muted mt-1" id="result-count">Loading...</p>
+      </div>
+      <!-- Search Bar -->
+      <div class="relative max-w-md w-full sm:w-auto">
+        <div class="flex items-center bg-white border-2 border-gray-200 rounded-full shadow-sm overflow-hidden focus-within:border-brand-blue focus-within:shadow-md transition-all">
+          <div class="pl-4 pr-2 flex-shrink-0 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <input id="search-input" type="text" placeholder="Search products..." class="flex-1 py-3 pr-2 text-sm text-brand-body placeholder-brand-muted bg-transparent font-medium focus:outline-none" />
+          <button onclick="applyFilters()" class="bg-brand-blue text-white px-5 py-3 font-semibold text-sm rounded-r-full hover:bg-brand-electric transition-colors flex-shrink-0">Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<section class="bg-white border-b border-gray-100 py-4 px-4">
+  <div class="max-w-7xl mx-auto flex flex-wrap gap-3 items-center">
+    <span class="text-sm font-semibold text-brand-dark mr-1">Filter:</span>
+    <button onclick="setCategory('all')" id="filter-all" class="filter-btn bg-brand-blue text-white px-4 py-2 rounded-full text-xs font-bold transition-all">All</button>
+    <button onclick="setCategory('Electronics')" id="filter-Electronics" class="filter-btn bg-gray-100 text-brand-dark px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-50 transition-all">Electronics</button>
+    <button onclick="setCategory('Home Goods')" id="filter-Home Goods" class="filter-btn bg-gray-100 text-brand-dark px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-50 transition-all">Home Goods</button>
+    <button onclick="setCategory('Fashion')" id="filter-Fashion" class="filter-btn bg-gray-100 text-brand-dark px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-50 transition-all">Fashion</button>
+    <button onclick="setCategory('Local Specialties')" id="filter-Local Specialties" class="filter-btn bg-gray-100 text-brand-dark px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-50 transition-all">Local Specialties</button>
+
+    <div class="ml-auto flex items-center gap-2">
+      <label class="text-xs text-brand-muted font-medium">Sort:</label>
+      <select id="sort-select" onchange="applyFilters()" class="text-xs font-medium border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-brand-blue cursor-pointer">
+        <option value="featured">Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="discount">Biggest Discount</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- Products Grid -->
+<section class="py-10 px-4 min-h-[500px]">
+  <div class="max-w-7xl mx-auto">
+    <!-- Loading -->
+    <div id="products-loading" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-3/4 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-2/3 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hidden sm:block"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-3/4 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hidden sm:block"><div class="bg-gray-100 h-48 skeleton"></div><div class="p-5 space-y-3"><div class="h-4 bg-gray-100 rounded w-2/3 skeleton"></div><div class="h-3 bg-gray-100 rounded w-1/2 skeleton"></div><div class="h-8 bg-gray-100 rounded w-full skeleton mt-4"></div></div></div>
+    </div>
+    <!-- Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 hidden"></div>
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-20">
+      <p class="text-5xl mb-4">🔍</p>
+      <h3 class="text-xl font-bold text-brand-dark mb-2">No products found</h3>
+      <p class="text-brand-muted mb-6">Try adjusting your search or filters.</p>
+      <button onclick="clearFilters()" class="btn-primary btn-sm">Clear Filters</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-brand-dark text-gray-400 text-sm py-10 px-4 mt-auto">
+  <div class="max-w-7xl mx-auto text-center">
+    <div class="flex items-center justify-center gap-1.5 mb-4">
+      <span class="text-lg font-extrabold tracking-tight text-white">BEN</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 32 32" fill="none"><polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+      <span class="text-lg font-extrabold tracking-tight text-white">AND CØ</span>
+    </div>
+    <p class="text-xs text-gray-600 mb-4">Sri Lanka's trusted online marketplace</p>
+    <div class="flex items-center justify-center gap-6 text-xs">
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
+      <a href="products.html" class="hover:text-white transition-colors">Shop</a>
+      <a href="about.html" class="hover:text-white transition-colors">About</a>
+      <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+    </div>
+    <p class="text-xs text-gray-700 mt-6">&copy; 2025 BEN AND CØ. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script type="module">
+  import { logoutUser, onAuthChange } from './js/auth.js';
+  import { addToCart } from './js/cart.js';
+  import { fetchProducts, fetchByCategory, searchProducts, formatPrice, getDiscountPercent, seedProducts } from './js/products.js';
+  import { showToast, debounce } from './js/main.js';
+
+  // ── State ──
+  let allProducts = [];
+  let currentCategory = 'all';
+  let currentSearch = '';
+
+  // ── Parse URL params ──
+  function getUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      cat: params.get('cat') || '',
+      q: params.get('q') || '',
+      deals: params.get('deals') === 'true',
+      seller: params.get('seller') || ''
+    };
+  }
+
+  // ── Init ──
+  async function init() {
+    const params = getUrlParams();
+
+    // Set initial state from URL
+    if (params.cat) {
+      currentCategory = decodeURIComponent(params.cat);
+      document.getElementById('page-title').textContent = currentCategory;
+    }
+    if (params.q) {
+      currentSearch = decodeURIComponent(params.q);
+      document.getElementById('search-input').value = currentSearch;
+      document.getElementById('page-title').textContent = `Results for "${currentSearch}"`;
+    }
+    if (params.deals) {
+      document.getElementById('page-title').textContent = 'Hot Deals 🔥';
+    }
+    if (params.seller) {
+      document.getElementById('page-title').textContent = decodeURIComponent(params.seller);
+    }
+
+    updateFilterButtons();
+    await loadProducts();
+  }
+
+  // ── Load products ──
+  async function loadProducts() {
+    const loading = document.getElementById('products-loading');
+    const grid = document.getElementById('products-grid');
+    const empty = document.getElementById('empty-state');
+    const countEl = document.getElementById('result-count');
+
+    loading.classList.remove('hidden');
+    grid.classList.add('hidden');
+    empty.classList.add('hidden');
+
+    try {
+      const params = getUrlParams();
+      let products = [];
+
+      if (params.q) {
+        products = await searchProducts(params.q);
+      } else if (params.deals) {
+        const all = await fetchProducts();
+        products = all.filter(p => p.originalPrice && p.price < p.originalPrice)
+          .sort((a, b) => getDiscountPercent(b.originalPrice, b.price) - getDiscountPercent(a.originalPrice, a.price));
+      } else if (params.seller) {
+        const all = await fetchProducts();
+        products = all.filter(p => p.sellerName === decodeURIComponent(params.seller));
+      } else {
+        products = await fetchByCategory(currentCategory);
+      }
+
+      allProducts = products;
+      applySorting();
+      renderProducts(allProducts);
+
+      countEl.textContent = `${allProducts.length} product${allProducts.length !== 1 ? 's' : ''} found`;
+
+      if (allProducts.length === 0) {
+        empty.classList.remove('hidden');
+      }
+    } catch (err) {
+      console.error('Load products error:', err);
+      showToast('Failed to load products', 'error');
+    } finally {
+      loading.classList.add('hidden');
+    }
+  }
+
+  // ── Render products ──
+  function renderProducts(products) {
+    const grid = document.getElementById('products-grid');
+    if (!grid) return;
+
+    grid.innerHTML = products.map((p, i) => {
+      const discount = getDiscountPercent(p.originalPrice, p.price);
+      return `
+      <div class="prod-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 animate-fade-in" style="animation-delay:${i * 0.05}s">
+        <a href="product.html?id=${p.id}" class="block">
+          <div class="bg-blue-50 h-48 flex items-center justify-center text-6xl">${p.emoji || '📦'}</div>
+        </a>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            ${discount > 0 ? `<span class="text-xs font-bold text-brand-blue bg-blue-50 px-2 py-0.5 rounded-full">${discount}% OFF</span>` : ''}
+            ${p.stock !== undefined && p.stock < 10 ? `<span class="text-xs font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">Low Stock</span>` : ''}
+          </div>
+          <a href="product.html?id=${p.id}" class="block">
+            <h3 class="font-semibold text-brand-dark text-sm hover:text-brand-blue transition-colors mb-1">${p.name}</h3>
+          </a>
+          <p class="text-xs text-brand-muted mb-3">${p.sellerName || ''}</p>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="font-extrabold text-brand-dark">${formatPrice(p.price)}</span>
+            ${p.originalPrice ? `<span class="text-xs text-slate-400 line-through">${formatPrice(p.originalPrice)}</span>` : ''}
+          </div>
+          <button onclick="handleAddToCart('${p.id}')" class="w-full bg-brand-blue text-white text-xs font-bold py-2.5 rounded-xl hover:bg-brand-electric transition-colors flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>`;
+    }).join('');
+
+    grid.classList.remove('hidden');
+  }
+
+  // ── Filter by category ──
+  window.setCategory = (cat) => {
+    currentCategory = cat;
+    currentSearch = '';
+    document.getElementById('search-input').value = '';
+    document.getElementById('page-title').textContent = cat === 'all' ? 'All Products' : cat;
+
+    // Update URL without reload
+    const url = new URL(window.location);
+    url.searchParams.delete('q');
+    url.searchParams.delete('deals');
+    url.searchParams.delete('seller');
+    if (cat === 'all') {
+      url.searchParams.delete('cat');
+    } else {
+      url.searchParams.set('cat', cat);
+    }
+    window.history.replaceState({}, '', url);
+
+    updateFilterButtons();
+    loadProducts();
+  };
+
+  // ── Update filter button styles ──
+  function updateFilterButtons() {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.className = 'filter-btn bg-gray-100 text-brand-dark px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-50 transition-all';
+    });
+    const activeId = currentCategory === 'all' ? 'filter-all' : `filter-${currentCategory}`;
+    const activeBtn = document.getElementById(activeId);
+    if (activeBtn) {
+      activeBtn.className = 'filter-btn bg-brand-blue text-white px-4 py-2 rounded-full text-xs font-bold transition-all';
+    }
+  }
+
+  // ── Apply sorting ──
+  function applySorting() {
+    const sort = document.getElementById('sort-select')?.value || 'featured';
+    switch (sort) {
+      case 'price-low':
+        allProducts.sort((a, b) => (a.price || 0) - (b.price || 0));
+        break;
+      case 'price-high':
+        allProducts.sort((a, b) => (b.price || 0) - (a.price || 0));
+        break;
+      case 'rating':
+        allProducts.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        break;
+      case 'discount':
+        allProducts.sort((a, b) => getDiscountPercent(b.originalPrice, b.price) - getDiscountPercent(a.originalPrice, a.price));
+        break;
+      default:
+        // featured - keep original order
+        break;
+    }
+  }
+
+  // ── Apply filters (search + sort) ──
+  window.applyFilters = async () => {
+    const searchVal = document.getElementById('search-input').value.trim();
+    if (searchVal) {
+      currentSearch = searchVal;
+      const url = new URL(window.location);
+      url.searchParams.set('q', searchVal);
+      url.searchParams.delete('cat');
+      url.searchParams.delete('deals');
+      url.searchParams.delete('seller');
+      window.history.replaceState({}, '', url);
+      document.getElementById('page-title').textContent = `Results for "${searchVal}"`;
+      await loadProducts();
+    } else {
+      await loadProducts();
+    }
+  };
+
+  // ── Clear all filters ──
+  window.clearFilters = () => {
+    currentCategory = 'all';
+    currentSearch = '';
+    document.getElementById('search-input').value = '';
+    document.getElementById('sort-select').value = 'featured';
+    window.history.replaceState({}, '', 'products.html');
+    document.getElementById('page-title').textContent = 'All Products';
+    updateFilterButtons();
+    loadProducts();
+  };
+
+  // ── Add to cart ──
+  window.handleAddToCart = async (productId) => {
+    try {
+      const product = seedProducts.find(p => p.id === productId);
+      if (product) {
+        await addToCart({ id: product.id, name: product.name, price: product.price, image: product.emoji || '📦', sellerName: product.sellerName || '' });
+        return;
+      }
+      const { fetchProduct } = await import('./js/products.js');
+      const fetched = await fetchProduct(productId);
+      if (fetched) {
+        await addToCart({ id: fetched.id, name: fetched.name, price: fetched.price, image: fetched.emoji || '📦', sellerName: fetched.sellerName || '' });
+      }
+    } catch (err) {
+      console.error('Add to cart error:', err);
+      showToast('Failed to add to cart', 'error');
+    }
+  };
+
+  // ── Logout ──
+  window.handleLogout = async () => {
+    try { await logoutUser(); } catch (err) { showToast('Failed to sign out', 'error'); }
+  };
+
+  // ── Auth UI ──
+  onAuthChange((user) => {
+    const mobileLoginBtn = document.getElementById('mobile-login-btn');
+    const mobileUserLinks = document.getElementById('mobile-user-links');
+    if (user) {
+      if (mobileLoginBtn) mobileLoginBtn.classList.add('hidden');
+      if (mobileUserLinks) mobileUserLinks.classList.remove('hidden');
+    } else {
+      if (mobileLoginBtn) mobileLoginBtn.classList.remove('hidden');
+      if (mobileUserLinks) mobileUserLinks.classList.add('hidden');
+    }
+  });
+
+  // ── Search debounce ──
+  const debouncedSearch = debounce(() => applyFilters(), 400);
+  document.getElementById('search-input')?.addEventListener('input', debouncedSearch);
+
+  // ── Start ──
+  init();
+</script>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

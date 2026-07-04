@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BEN AND CØ</title>
+  <meta name="description" content="Sign in to your BEN AND CØ account." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-page { background: linear-gradient(160deg, #ffffff 0%, #EFF6FF 60%, #DBEAFE 100%); min-height: 100vh; }
+  </style>
+</head>
+
+<body class="font-jakarta bg-page">
+
+<div id="toast-container"></div>
+
+<div class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="w-full px-6 py-5 flex items-center justify-between max-w-6xl mx-auto">
+    <a href="index.html" class="flex items-center gap-1.5" aria-label="BEN AND CØ Home">
+      <span class="text-xl font-extrabold tracking-tight text-brand-dark">BEN</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <span class="text-xl font-extrabold tracking-tight text-brand-dark">AND CØ</span>
+    </a>
+    <a href="index.html" class="text-sm font-semibold text-brand-blue hover:underline flex items-center gap-1">&larr; Back to Home</a>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="bg-white rounded-3xl shadow-2xl shadow-blue-100 overflow-hidden">
+
+        <!-- Blue Header with Tabs -->
+        <div class="bg-brand-blue px-8 pt-8 pb-6 text-center text-white">
+          <div class="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <h1 id="form-title" class="text-2xl font-extrabold tracking-tight">Welcome Back!</h1>
+          <p id="form-subtitle" class="text-blue-100 text-sm mt-1.5">Sign in to your BEN AND CØ account</p>
+          <div class="flex rounded-xl overflow-hidden border border-white/20 mt-5">
+            <button id="tab-login" class="tab-btn active flex-1 py-2.5 text-sm font-bold" onclick="switchTab('login')">Login</button>
+            <button id="tab-signup" class="tab-btn flex-1 py-2.5 text-sm font-bold text-white/70" onclick="switchTab('signup')">Sign Up</button>
+          </div>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <div id="login-panel" class="px-8 py-8">
+          <div class="mb-5">
+            <label for="email" class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Email Address</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input id="email" type="email" placeholder="you@example.com" class="input-field" autocomplete="email" oninput="clearErr('email-err', this)" />
+            </div>
+            <p id="email-err" class="hidden text-xs text-red-500 mt-1.5">Please enter a valid email address.</p>
+          </div>
+          <div class="mb-2">
+            <div class="flex items-center justify-between mb-2">
+              <label for="password" class="block text-xs font-bold text-brand-dark uppercase tracking-widest">Password</label>
+              <button onclick="handleForgotPassword()" class="text-xs font-semibold text-brand-blue hover:underline">Forgot password?</button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input id="password" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" class="input-field pr-12" autocomplete="current-password" oninput="clearErr('pass-err', this)" />
+              <button type="button" id="toggle-eye" onclick="togglePwd()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-blue transition-colors cursor-pointer" aria-label="Show or hide password">
+                <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p id="pass-err" class="hidden text-xs text-red-500 mt-1.5">Password must be at least 6 characters.</p>
+          </div>
+          <div class="flex items-center gap-2.5 mt-5 mb-6">
+            <input type="checkbox" id="remember" class="w-4 h-4 rounded border-gray-300 cursor-pointer accent-brand-blue" />
+            <label for="remember" class="text-sm text-slate-500 font-medium cursor-pointer select-none">Keep me signed in</label>
+          </div>
+          <button id="login-btn" onclick="handleLogin()" class="btn-primary mb-4">Login to My Account &rarr;</button>
+          <div class="flex items-center gap-3 mb-4"><div class="flex-1 h-px bg-gray-100"></div><span class="text-xs text-slate-400 font-medium whitespace-nowrap">or continue with</span><div class="flex-1 h-px bg-gray-100"></div></div>
+          <button type="button" class="btn-secondary w-full mb-6" onclick="handleGoogleLogin()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="mr-2"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z"/></svg>
+            Continue with Google
+          </button>
+          <p class="text-center text-sm text-slate-500">
+            New to BEN AND CØ?
+            <button onclick="switchTab('signup')" class="text-brand-blue font-bold hover:underline ml-1 cursor-pointer">Create a free account</button>
+          </p>
+        </div>
+
+        <!-- SIGNUP PANEL -->
+        <div id="signup-panel" class="px-8 py-8 hidden">
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">First Name</label>
+              <input id="s-fname" type="text" placeholder="Amara" class="input-field no-icon" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Last Name</label>
+              <input id="s-lname" type="text" placeholder="Silva" class="input-field no-icon" />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Email Address</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input id="s-email" type="email" placeholder="you@example.com" class="input-field" oninput="clearErr('s-email-err', this)" />
+            </div>
+            <p id="s-email-err" class="hidden text-xs text-red-500 mt-1.5">Please enter a valid email.</p>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Phone (optional)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8a16 16 0 0 0 6.29 6.29l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <input id="s-phone" type="tel" placeholder="+94 7X XXX XXXX" class="input-field" />
+            </div>
+          </div>
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Password</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input id="s-password" type="password" placeholder="Create a strong password" class="input-field pr-12" oninput="clearErr('s-pass-err', this)" />
+              <button type="button" onclick="toggleSignupPwd()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-blue transition-colors cursor-pointer">
+                <svg id="s-eye" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p id="s-pass-err" class="hidden text-xs text-red-500 mt-1.5">Password must be at least 6 characters.</p>
+          </div>
+          <button id="signup-btn" onclick="handleSignup()" class="btn-primary mb-4">Create Free Account &rarr;</button>
+          <div class="flex items-center gap-3 mb-4"><div class="flex-1 h-px bg-gray-100"></div><span class="text-xs text-slate-400 font-medium whitespace-nowrap">or continue with</span><div class="flex-1 h-px bg-gray-100"></div></div>
+          <button type="button" class="btn-secondary w-full mb-5" onclick="handleGoogleLogin()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="mr-2"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z"/></svg>
+            Sign Up with Google
+          </button>
+          <p class="text-center text-sm text-slate-500">
+            Already have an account?
+            <button onclick="switchTab('login')" class="text-brand-blue font-bold hover:underline ml-1 cursor-pointer">Sign in here</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex items-center justify-center gap-6 mt-7 text-xs text-slate-400 font-medium flex-wrap">
+        <span class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          256-bit SSL
+        </span>
+        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+        <span class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Sri Lanka Trusted
+        </span>
+        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+        <span class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Privacy Protected
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-5">
+    &copy; 2025 BEN AND CØ. All rights reserved. &nbsp;&middot;&nbsp;
+    <a href="about.html#privacy" class="hover:text-brand-blue transition-colors">Privacy Policy</a> &nbsp;&middot;&nbsp;
+    <a href="about.html#terms" class="hover:text-brand-blue transition-colors">Terms of Service</a>
+  </footer>
+</div>
+
+<!-- Firebase Auth -->
+<script type="module">
+  import {
+    auth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signInWithPopup,
+    googleProvider,
+    sendPasswordResetEmail,
+    updateProfile,
+    onAuthStateChanged,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence
+  } from './js/firebase.js';
+  import { showToast } from './js/main.js';
+
+  // Redirect if already logged in
+  onAuthStateChanged(auth, user => {
+    if (user) {
+      const params = new URLSearchParams(window.location.search);
+      const redirect = params.get('redirect') || 'index.html';
+      window.location.href = redirect;
+    }
+  });
+
+  // ── Login handler ──
+  window.handleLogin = async function() {
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const email = emailEl.value.trim();
+    const pass = passEl.value;
+    const remember = document.getElementById('remember').checked;
+    let valid = true;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('email-err').classList.remove('hidden');
+      emailEl.classList.add('error'); valid = false;
+    }
+    if (pass.length < 6) {
+      document.getElementById('pass-err').classList.remove('hidden');
+      passEl.classList.add('error'); valid = false;
+    }
+    if (!valid) return;
+
+    const btn = document.getElementById('login-btn');
+    btn.textContent = 'Signing in...'; btn.disabled = true;
+
+    try {
+      const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
+      await setPersistence(auth, persistence);
+      await signInWithEmailAndPassword(auth, email, pass);
+      showToast('Logged in! Welcome back', 'success');
+      const params = new URLSearchParams(window.location.search);
+      setTimeout(() => { window.location.href = params.get('redirect') || 'index.html'; }, 800);
+    } catch (err) {
+      btn.textContent = 'Login to My Account \u2192'; btn.disabled = false;
+      showToast(friendlyError(err.code), 'error');
+    }
+  };
+
+  // ── Signup handler ──
+  window.handleSignup = async function() {
+    const fname = document.getElementById('s-fname').value.trim();
+    const lname = document.getElementById('s-lname').value.trim();
+    const emailEl = document.getElementById('s-email');
+    const passEl = document.getElementById('s-password');
+    const email = emailEl.value.trim();
+    const pass = passEl.value;
+    let valid = true;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('s-email-err').classList.remove('hidden');
+      emailEl.classList.add('error'); valid = false;
+    }
+    if (pass.length < 6) {
+      document.getElementById('s-pass-err').classList.remove('hidden');
+      passEl.classList.add('error'); valid = false;
+    }
+    if (!valid) return;
+
+    const btn = document.getElementById('signup-btn');
+    btn.textContent = 'Creating account...'; btn.disabled = true;
+
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const displayName = [fname, lname].filter(Boolean).join(' ') || email.split('@')[0];
+      await updateProfile(cred.user, { displayName });
+      showToast('Account created! Welcome to BEN AND CØ', 'success');
+      const params = new URLSearchParams(window.location.search);
+      setTimeout(() => { window.location.href = params.get('redirect') || 'index.html'; }, 1000);
+    } catch (err) {
+      btn.textContent = 'Create Free Account \u2192'; btn.disabled = false;
+      showToast(friendlyError(err.code), 'error');
+    }
+  };
+
+  // ── Google login ──
+  window.handleGoogleLogin = async function() {
+    try {
+      await signInWithPopup(auth, googleProvider);
+      showToast('Signed in with Google', 'success');
+      const params = new URLSearchParams(window.location.search);
+      setTimeout(() => { window.location.href = params.get('redirect') || 'index.html'; }, 800);
+    } catch (err) {
+      if (err.code !== 'auth/popup-closed-by-user') {
+        showToast(friendlyError(err.code), 'error');
+      }
+    }
+  };
+
+  // ── Forgot password ──
+  window.handleForgotPassword = async function() {
+    const email = document.getElementById('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast('Enter your email above first, then click Forgot password.', 'info');
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showToast('Reset link sent! Check your inbox', 'success');
+    } catch (err) {
+      showToast(friendlyError(err.code), 'error');
+    }
+  };
+
+  function friendlyError(code) {
+    const map = {
+      'auth/user-not-found': 'No account found with that email.',
+      'auth/wrong-password': 'Incorrect password. Try again.',
+      'auth/invalid-credential': 'Incorrect email or password.',
+      'auth/email-already-in-use': 'An account with this email already exists.',
+      'auth/weak-password': 'Password must be at least 6 characters.',
+      'auth/invalid-email': 'Please enter a valid email address.',
+      'auth/too-many-requests': 'Too many attempts. Try again later.',
+      'auth/network-request-failed': 'Network error. Check your connection.',
+      'auth/popup-closed-by-user': 'Sign-in popup was closed.',
+    };
+    return map[code] || 'Something went wrong. Please try again.';
+  }
+</script>
+
+<script>
+  // ── UI helpers ──
+  function switchTab(tab) {
+    const title = document.getElementById('form-title');
+    const sub = document.getElementById('form-subtitle');
+    if (tab === 'login') {
+      document.getElementById('login-panel').classList.remove('hidden');
+      document.getElementById('signup-panel').classList.add('hidden');
+      document.getElementById('tab-login').classList.add('active');
+      document.getElementById('tab-signup').classList.remove('active');
+      document.getElementById('tab-signup').classList.add('text-white/70');
+      document.getElementById('tab-login').classList.remove('text-white/70');
+      title.textContent = 'Welcome Back!';
+      sub.textContent = 'Sign in to your BEN AND CØ account';
+    } else {
+      document.getElementById('signup-panel').classList.remove('hidden');
+      document.getElementById('login-panel').classList.add('hidden');
+      document.getElementById('tab-signup').classList.add('active');
+      document.getElementById('tab-login').classList.remove('active');
+      document.getElementById('tab-login').classList.add('text-white/70');
+      document.getElementById('tab-signup').classList.remove('text-white/70');
+      title.textContent = 'Create Account';
+      sub.textContent = "Join BEN AND C\u00d8 \u2014 it's free!";
+    }
+  }
+
+  function togglePwd() {
+    const input = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    icon.innerHTML = show
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+  }
+
+  function toggleSignupPwd() {
+    const input = document.getElementById('s-password');
+    const icon = document.getElementById('s-eye');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    icon.innerHTML = show
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+  }
+
+  function clearErr(errId, input) {
+    document.getElementById(errId).classList.add('hidden');
+    input.classList.remove('error');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const loginPanel = document.getElementById('login-panel');
+    const signupPanel = document.getElementById('signup-panel');
+    if (!loginPanel.classList.contains('hidden')) window.handleLogin?.();
+    if (!signupPanel.classList.contains('hidden')) window.handleSignup?.();
+  });
+</script>
+
+</body>
+</html>

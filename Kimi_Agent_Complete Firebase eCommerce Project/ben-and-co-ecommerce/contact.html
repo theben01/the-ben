@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — BEN AND CØ</title>
+  <meta name="description" content="Get in touch with BEN AND CØ." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-jakarta bg-white min-h-screen flex flex-col">
+
+<div id="toast-container"></div>
+
+<!-- Header -->
+<header id="site-header" class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="nav-inner" class="flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-1.5 flex-shrink-0" aria-label="BEN AND CØ Home">
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">BEN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">AND CØ</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Home</a>
+        <a href="products.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Shop</a>
+        <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Sellers</a>
+        <a href="about.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">About</a>
+        <a href="contact.html" class="text-sm font-semibold text-brand-blue transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="cart.html" class="relative p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="login.html" id="btn-login" class="hidden sm:flex items-center gap-2 border border-brand-blue text-brand-blue rounded-full px-4 py-2 text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Login
+        </a>
+        <div id="user-menu" class="hidden relative">
+          <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-2 py-1.5 rounded-full hover:bg-gray-50 transition-colors">
+            <div id="user-avatar-fallback" class="w-8 h-8 rounded-full bg-brand-blue text-white text-sm font-bold flex items-center justify-center">U</div>
+            <span id="user-name" class="text-sm font-semibold text-brand-dark max-w-[100px] truncate hidden sm:block">User</span>
+          </button>
+          <div id="user-dropdown">
+            <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">My Profile</a>
+            <div class="border-t border-gray-100 mt-1 pt-1">
+              <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition-colors">Sign Out</button>
+            </div>
+          </div>
+        </div>
+        <button id="hamburger" class="lg:hidden p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav">
+    <div class="border-t border-gray-100 bg-white px-4 py-4 flex flex-col gap-1">
+      <a href="index.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Home</a>
+      <a href="products.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Shop</a>
+      <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">Sellers</a>
+      <a href="about.html" class="text-sm font-semibold text-brand-dark hover:bg-blue-50 py-2 px-3 rounded-lg">About</a>
+      <a href="contact.html" class="text-sm font-semibold text-brand-blue py-2 px-3 rounded-lg">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1">
+
+<!-- Hero -->
+<section class="hero-gradient py-16 sm:py-20 px-4 text-center">
+  <div class="max-w-3xl mx-auto">
+    <p class="section-label">Get In Touch</p>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-dark leading-tight mb-4">
+      We'd Love to <span class="text-brand-blue">Hear From You</span>
+    </h1>
+    <p class="text-lg text-brand-muted max-w-xl mx-auto">
+      Have a question, feedback, or want to partner with us? Reach out and our team will get back to you within 24 hours.
+    </p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-16 sm:py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Contact Info -->
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+          <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8a16 16 0 0 0 6.29 6.29l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h3 class="font-bold text-brand-dark mb-1">Phone</h3>
+          <a href="tel:+94710791290" class="text-sm text-brand-muted hover:text-brand-blue transition-colors">+94 71 079 1290</a>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+          <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <h3 class="font-bold text-brand-dark mb-1">Email</h3>
+          <a href="mailto:thebenandco@gmail.com" class="text-sm text-brand-muted hover:text-brand-blue transition-colors">thebenandco@gmail.com</a>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+          <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1565C0" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 class="font-bold text-brand-dark mb-1">Address</h3>
+          <p class="text-sm text-brand-muted leading-relaxed">Hairath Road,<br/>Valaichchenai 4,<br/>Sri Lanka</p>
+        </div>
+
+        <div class="bg-brand-blue rounded-2xl shadow-md p-6 text-white text-center">
+          <p class="text-sm font-semibold mb-2">Business Hours</p>
+          <p class="text-xs text-blue-100 leading-relaxed">Monday – Friday: 9AM – 6PM<br/>Saturday: 9AM – 2PM<br/>Sunday: Closed</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="md:col-span-2">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-8">
+          <h2 class="text-xl font-extrabold text-brand-dark mb-6">Send us a Message</h2>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Your Name *</label>
+              <input type="text" id="contact-name" placeholder="John Smith" class="input-field no-icon" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Email *</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="contact-email" placeholder="you@example.com" class="input-field" required />
+              </div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Subject *</label>
+            <select id="contact-subject" class="input-field no-icon" required>
+              <option value="">Select a topic</option>
+              <option>General Inquiry</option>
+              <option>Order Issue</option>
+              <option>Seller Support</option>
+              <option>Partnership</option>
+              <option>Feedback</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label class="block text-xs font-bold text-brand-dark mb-2 uppercase tracking-widest">Message *</label>
+            <textarea id="contact-message" placeholder="Tell us how we can help..." class="input-field no-icon" rows="5" required></textarea>
+          </div>
+          <button onclick="sendContact()" id="contact-btn" class="btn-primary">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-brand-dark text-gray-400 text-sm py-14 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-12">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-1.5 mb-4">
+          <span class="text-xl font-extrabold tracking-tight text-white">BEN</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none"><polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+          <span class="text-xl font-extrabold tracking-tight text-white">AND CØ</span>
+        </div>
+        <p class="text-xs text-gray-500 leading-relaxed max-w-[180px]">Sri Lanka's trusted online marketplace.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Contact</h4>
+        <ul class="space-y-2.5">
+          <li><a href="mailto:thebenandco@gmail.com" class="hover:text-white transition-colors">thebenandco@gmail.com</a></li>
+          <li><a href="tel:+94710791290" class="hover:text-white transition-colors">+94 71 079 1290</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Quick Links</h4>
+        <ul class="space-y-2.5">
+          <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="products.html" class="hover:text-white transition-colors">Shop</a></li>
+          <li><a href="about.html" class="hover:text-white transition-colors">About</a></li>
+          <li><a href="sellers.html" class="hover:text-white transition-colors">Sellers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white text-sm mb-4 uppercase tracking-wider">Legal</h4>
+        <ul class="space-y-2.5">
+          <li><a href="about.html#privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="about.html#terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-gray-600">&copy; 2025 BEN AND CØ. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { logoutUser, onAuthChange } from './js/auth.js';
+  import { db, collection, addDoc, serverTimestamp } from './js/firebase.js';
+  import { showToast } from './js/main.js';
+
+  window.sendContact = async () => {
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const subject = document.getElementById('contact-subject').value;
+    const message = document.getElementById('contact-message').value.trim();
+
+    if (!name || !email || !subject || !message) {
+      showToast('Please fill all required fields.', 'error');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('contact-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      await addDoc(collection(db, 'contactMessages'), {
+        name,
+        email,
+        subject,
+        message,
+        status: 'unread',
+        createdAt: serverTimestamp()
+      });
+      showToast('Message sent! We will get back to you soon.', 'success');
+      document.getElementById('contact-name').value = '';
+      document.getElementById('contact-email').value = '';
+      document.getElementById('contact-subject').value = '';
+      document.getElementById('contact-message').value = '';
+    } catch (err) {
+      console.error('Contact error:', err);
+      showToast('Failed to send message. Please try again.', 'error');
+    } finally {
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+    }
+  };
+
+  window.handleLogout = async () => {
+    try { await logoutUser(); } catch (err) { showToast('Failed to sign out', 'error'); }
+  };
+
+  onAuthChange(() => {});
+</script>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

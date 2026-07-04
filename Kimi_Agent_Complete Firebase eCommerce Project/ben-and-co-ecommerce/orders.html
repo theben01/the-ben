@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — BEN AND CØ</title>
+  <meta name="description" content="View your order history on BEN AND CØ." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-jakarta bg-brand-light min-h-screen flex flex-col">
+
+<div id="toast-container"></div>
+
+<!-- Header -->
+<header id="site-header" class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="nav-inner" class="flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-1.5 flex-shrink-0" aria-label="BEN AND CØ Home">
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">BEN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="#1565C0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-brand-dark">AND CØ</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Home</a>
+        <a href="products.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Shop</a>
+        <a href="sellers.html" class="text-sm font-semibold text-brand-dark hover:text-brand-blue transition-colors">Sellers</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="cart.html" class="relative p-2 text-brand-dark hover:text-brand-blue transition-colors" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" style="display:none">0</span>
+        </a>
+        <div id="user-menu" class="relative">
+          <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-2 py-1.5 rounded-full hover:bg-gray-50 transition-colors">
+            <div id="user-avatar-fallback" class="w-8 h-8 rounded-full bg-brand-blue text-white text-sm font-bold flex items-center justify-center">U</div>
+            <span id="user-name" class="text-sm font-semibold text-brand-dark max-w-[100px] truncate hidden sm:block">User</span>
+          </button>
+          <div id="user-dropdown">
+            <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-dark hover:bg-blue-50 transition-colors">My Profile</a>
+            <a href="orders.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-blue bg-blue-50 transition-colors">My Orders</a>
+            <div class="border-t border-gray-100 mt-1 pt-1">
+              <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition-colors">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1">
+
+<!-- Breadcrumb -->
+<div class="bg-white border-b border-gray-100 py-3 px-4">
+  <div class="max-w-4xl mx-auto flex items-center gap-2 text-xs text-brand-muted">
+    <a href="index.html" class="hover:text-brand-blue transition-colors">Home</a>
+    <span>/</span>
+    <span class="text-brand-dark font-medium">My Orders</span>
+  </div>
+</div>
+
+<section class="py-10 px-4">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-extrabold text-brand-dark mb-8">My Orders</h1>
+
+    <div id="orders-list">
+      <p class="text-sm text-brand-muted text-center py-8">Loading orders...</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-brand-dark text-gray-400 text-sm py-8 px-4 mt-auto">
+  <div class="max-w-7xl mx-auto text-center">
+    <p class="text-xs text-gray-600">&copy; 2025 BEN AND CØ. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="module">
+  import { logoutUser, onAuthChange, currentUser } from './js/auth.js';
+  import { db, collection, query, where, orderBy, getDocs } from './js/firebase.js';
+  import { showToast, formatDate } from './js/main.js';
+
+  let authInitialized = false;
+
+  onAuthChange(async (user) => {
+    if (!authInitialized) {
+      authInitialized = true;
+      if (!user) {
+        window.location.href = 'login.html?redirect=' + encodeURIComponent('orders.html');
+        return;
+      }
+    }
+    if (user) {
+      document.getElementById('user-name').textContent = user.displayName || user.email?.split('@')[0] || 'User';
+      document.getElementById('user-avatar-fallback').textContent = (user.displayName || 'U').charAt(0).toUpperCase();
+      loadOrders(user.uid);
+    }
+  });
+
+  async function loadOrders(userId) {
+    try {
+      const q = query(
+        collection(db, 'orders'),
+        where('userId', '==', userId),
+        orderBy('createdAt', 'desc')
+      );
+      const snap = await getDocs(q);
+      const container = document.getElementById('orders-list');
+
+      if (snap.empty) {
+        container.innerHTML = `
+          <div class="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <p class="text-4xl mb-3">📭</p>
+            <p class="text-sm text-brand-muted">No orders yet.</p>
+            <a href="products.html" class="text-sm text-brand-blue font-semibold hover:underline mt-2 inline-block">Start shopping →</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = snap.docs.map(d => {
+        const o = d.data();
+        const date = o.createdAt?.toDate ? o.createdAt.toDate() : new Date(o.createdAt);
+        const statusClass = {
+          pending: 'status-pending', processing: 'status-processing',
+          shipped: 'status-shipped', delivered: 'status-delivered', cancelled: 'status-cancelled'
+        }[o.status] || 'status-pending';
+
+        return `
+          <div class="bg-white border border-gray-100 rounded-xl p-5 mb-4 hover:shadow-sm transition-shadow">
+            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+              <div>
+                <p class="text-sm font-bold text-brand-dark">Order #${d.id.slice(-8).toUpperCase()}</p>
+                <p class="text-xs text-brand-muted">Placed on ${formatDate(date)}</p>
+              </div>
+              <span class="status-badge ${statusClass}">${o.status || 'Pending'}</span>
+            </div>
+            <div class="space-y-2 mb-4">
+              ${(o.items || []).map(item => `
+                <div class="flex items-center gap-3 py-2 border-b border-gray-50 last:border-0">
+                  <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-lg flex-shrink-0">${item.image || '📦'}</div>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-brand-dark truncate">${item.name}</p>
+                    <p class="text-xs text-brand-muted">Qty: ${item.qty || 1} × ${formatPrice(item.price)}</p>
+                  </div>
+                  <span class="text-sm font-semibold text-brand-dark">${formatPrice((item.price || 0) * (item.qty || 1))}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex items-center justify-between border-t border-gray-50 pt-3">
+              <div class="text-xs text-brand-muted">
+                <p>${o.shipping?.fullName || ''}</p>
+                <p>${o.shipping?.district || ''}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-brand-muted">Total</p>
+                <p class="font-extrabold text-brand-dark">${formatPrice(o.totals?.total || 0)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } catch (err) {
+      console.error('Orders load error:', err);
+      document.getElementById('orders-list').innerHTML = '<p class="text-sm text-brand-muted text-center py-8">Failed to load orders.</p>';
+    }
+  }
+
+  window.handleLogout = async () => {
+    try { await logoutUser(); } catch (err) { showToast('Failed to sign out', 'error'); }
+  };
+
+  function formatPrice(price) {
+    const num = typeof price === 'string' ? parseFloat(price.replace(/[^0-9.]/g, '')) : price;
+    if (isNaN(num)) return 'Rs. ---';
+    return `Rs. ${num.toLocaleString('en-LK', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+  }
+</script>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

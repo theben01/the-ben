@@ -1,0 +1,54 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ── Helper Functions ──
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // ── Product Images ──
+    match /products/{productId}/{allPaths=**} {
+      // Anyone can read product images
+      allow read: if true;
+      // Only admins can upload product images
+      allow write: if isAdmin();
+    }
+
+    // ── User Avatars ──
+    match /avatars/{userId}/{allPaths=**} {
+      // Anyone can read avatars
+      allow read: if true;
+      // Users can upload their own avatar; admins can upload any
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // ── Seller Logos / Images ──
+    match /sellers/{sellerId}/{allPaths=**} {
+      // Anyone can read
+      allow read: if true;
+      // Only admins can write
+      allow write: if isAdmin();
+    }
+
+    // ── General Uploads ──
+    match /uploads/{userId}/{allPaths=**} {
+      // Users can read/write their own uploads
+      allow read, write: if isOwner(userId);
+    }
+
+    // ── Default deny ──
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

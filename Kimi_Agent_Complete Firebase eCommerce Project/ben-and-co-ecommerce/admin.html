@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — BEN AND CØ</title>
+  <meta name="description" content="Admin dashboard for BEN AND CØ." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B192C', blue: '#1565C0', electric: '#1976D2',
+              light: '#F8F9FA', body: '#1E293B', muted: '#64748B', gold: '#F59E0B'
+            }
+          },
+          fontFamily: { jakarta: ['"Plus Jakarta Sans"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .admin-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .admin-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+
+<body class="font-jakarta bg-brand-light min-h-screen">
+
+<div id="toast-container"></div>
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-brand-dark text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-1.5" aria-label="BEN AND CØ">
+        <span class="text-lg font-extrabold tracking-tight">BEN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <polygon points="10,1 22,1 31,10 31,22 22,31 10,31 1,22 1,10" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-lg font-extrabold tracking-tight">AND CØ</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <span class="text-xs text-gray-400 hidden sm:block">Admin Dashboard</span>
+        <a href="index.html" class="text-xs font-semibold text-gray-400 hover:text-white transition-colors">← Back to Site</a>
+        <button onclick="handleLogout()" class="text-xs font-semibold text-red-400 hover:text-red-300 transition-colors">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="admin-card bg-white rounded-2xl shadow-md border border-gray-100 p-5">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Total Orders</span>
+      <span class="text-2xl">📦</span>
+    </div>
+    <p class="text-2xl font-extrabold text-brand-dark" id="stat-total-orders">---</p>
+  </div>
+  <div class="admin-card bg-white rounded-2xl shadow-md border border-gray-100 p-5">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Pending</span>
+      <span class="text-2xl">⏳</span>
+    </div>
+    <p class="text-2xl font-extrabold text-brand-gold" id="stat-pending">---</p>
+  </div>
+  <div class="admin-card bg-white rounded-2xl shadow-md border border-gray-100 p-5">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Products</span>
+      <span class="text-2xl">🛍️</span>
+    </div>
+    <p class="text-2xl font-extrabold text-brand-blue" id="stat-products">---</p>
+  </div>
+  <div class="admin-card bg-white rounded-2xl shadow-md border border-gray-100 p-5">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Revenue</span>
+      <span class="text-2xl">💰</span>
+    </div>
+    <p class="text-2xl font-extrabold text-green-600" id="stat-revenue">---</p>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="flex gap-2 mb-6 overflow-x-auto pb-1">
+  <button onclick="switchTab('orders')" id="tab-btn-orders" class="tab-btn active px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap">Orders</button>
+  <button onclick="switchTab('products')" id="tab-btn-products" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white/70 whitespace-nowrap">Products</button>
+  <button onclick="switchTab('sellers')" id="tab-btn-sellers" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white/70 whitespace-nowrap">Seller Applications</button>
+  <button onclick="switchTab('users')" id="tab-btn-users" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white/70 whitespace-nowrap">Users</button>
+</div>
+
+<!-- Orders Tab -->
+<div id="tab-orders" class="tab-content active">
+  <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="p-5 border-b border-gray-100 flex items-center justify-between flex-wrap gap-3">
+      <h3 class="font-extrabold text-brand-dark">All Orders</h3>
+      <div class="flex items-center gap-2">
+        <select id="order-status-filter" onchange="loadOrders()" class="text-xs border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-brand-blue cursor-pointer">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table-body">
+          <tr><td colspan="7" class="text-center text-brand-muted py-8">Loading orders...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Products Tab -->
+<div id="tab-products" class="tab-content">
+  <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="p-5 border-b border-gray-100 flex items-center justify-between flex-wrap gap-3">
+      <h3 class="font-extrabold text-brand-dark">Products</h3>
+      <div class="flex items-center gap-2">
+        <button onclick="openAddProductModal()" id="add-product-btn" class="btn-primary btn-sm">+ Add Product</button>
+        <button onclick="seedProducts()" id="seed-btn" class="btn-primary btn-sm">Seed Sample Products</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Seller</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="products-table-body">
+          <tr><td colspan="6" class="text-center text-brand-muted py-8">Loading products...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add New Product Modal -->
+  <div id="add-product-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-brand-dark/60 backdrop-blur-sm" onclick="closeAddProductModal()"></div>
+
+    <div class="relative bg-white rounded-2xl shadow-2xl border border-gray-100 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between p-5 border-b border-gray-100 sticky top-0 bg-white rounded-t-2xl">
+        <h3 class="font-extrabold text-brand-dark text-lg">Add New Product</h3>
+        <button type="button" onclick="closeAddProductModal()" aria-label="Close" class="text-brand-muted hover:text-brand-dark transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="add-product-form" onsubmit="handleAddProduct(event)" class="p-5 space-y-4">
+        <div>
+          <label for="new-product-name" class="block text-xs font-bold text-brand-muted uppercase tracking-wider mb-1.5">Product Name</label>
+          <input type="text" id="new-product-name" required placeholder="e.g. Handwoven Cotton Saree"
+            class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-colors" />
+        </div>
+
+        <div>
+          <label for="new-product-description" class="block text-xs font-bold text-brand-muted uppercase tracking-wider mb-1.5">Description</label>
+          <textarea id="new-product-description" required rows="3" placeholder="Brief description of the product..."
+            class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-colors resize-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="new-product-price" class="block text-xs font-bold text-brand-muted uppercase tracking-wider mb-1.5">Price (Rs.)</label>
+            <input type="number" id="new-product-price" required min="0" step="0.01" placeholder="0.00"
+              class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-colors" />
+          </div>
+          <div>
+            <label for="new-product-stock" class="block text-xs font-bold text-brand-muted uppercase tracking-wider mb-1.5">Stock Quantity</label>
+            <input type="number" id="new-product-stock" required min="0" step="1" placeholder="0"
+              class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-colors" />
+          </div>
+        </div>
+
+        <div>
+          <label for="new-product-category" class="block text-xs font-bold text-brand-muted uppercase tracking-wider mb-1.5">Category</label>
+          <select id="new-product-category" required
+            class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-colors cursor-pointer">
+            <option value="" disabled selected>Select a category</option>
+            <option value="Fashion & Apparel">Fashion & Apparel</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Home & Living">Home & Living</option>
+            <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+            <option value="Food & Beverages">Food & Beverages</option>
+            <option value="Handicrafts">Handicrafts</option>
+            <option value="Books & Stationery">Books & Stationery</option>
+            <option value="Sports & Outdoors">Sports & Outdoors</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="new-product-image" class="block text-xs font-bold text-brand-muted uppercase tracking-wider mb-1.5">Product Image</label>
+          <input type="file" id="new-product-image" accept="image/*" required onchange="previewProductImage(event)"
+            class="w-full text-xs text-brand-body border border-gray-200 rounded-lg cursor-pointer file:mr-3 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-blue/10 file:text-brand-blue hover:file:bg-brand-blue/20 file:cursor-pointer" />
+          <div id="new-product-image-preview" class="mt-3 hidden">
+            <img id="new-product-image-preview-img" src="" alt="Preview" class="w-20 h-20 object-cover rounded-lg border border-gray-200" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeAddProductModal()" class="px-4 py-2.5 rounded-lg border border-gray-200 text-sm font-bold text-brand-muted hover:bg-gray-50 transition-colors">Cancel</button>
+          <button type="submit" id="add-product-submit-btn" class="btn-primary">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Sellers Tab -->
+<div id="tab-sellers" class="tab-content">
+  <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="p-5 border-b border-gray-100">
+      <h3 class="font-extrabold text-brand-dark">Seller Applications</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Business</th>
+            <th>Email</th>
+            <th>Category</th>
+            <th>District</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="sellers-table-body">
+          <tr><td colspan="7" class="text-center text-brand-muted py-8">Loading applications...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Users Tab -->
+<div id="tab-users" class="tab-content">
+  <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="p-5 border-b border-gray-100">
+      <h3 class="font-extrabold text-brand-dark">Registered Users</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody id="users-table-body">
+          <tr><td colspan="4" class="text-center text-brand-muted py-8">Loading users...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script type="module">
+  import { logoutUser, onAuthChange, isAdmin, requireAdmin } from './js/auth.js';
+  import {
+    db, collection, query, orderBy, getDocs, doc, updateDoc, addDoc, serverTimestamp
+  } from './js/firebase.js';
+  import { seedProducts as productSeeds } from './js/products.js';
+  import { showToast, formatDate } from './js/main.js';
+
+  // ── Admin guard ──
+  let initialized = false;
+  onAuthChange((user, profile, admin) => {
+    if (!initialized) {
+      initialized = true;
+      if (!user || !admin) {
+        // window.location.href = 'index.html';
+        return;
+      }
+      loadDashboard();
+    }
+  });
+
+  // ── Tab switching ──
+  window.switchTab = (tab) => {
+    // Make sure the Add Product modal never lingers open behind another tab.
+    if (typeof window.closeAddProductModal === 'function') window.closeAddProductModal();
+
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('active');
+      btn.classList.add('text-white/70');
+    });
+    const activeBtn = document.getElementById(`tab-btn-${tab}`);
+    activeBtn.classList.add('active');
+    activeBtn.classList.remove('text-white/70');
+
+    // Load tab data
+    if (tab === 'orders') loadOrders();
+    if (tab === 'products') loadProducts();
+    if (tab === 'sellers') loadSellerApps();
+    if (tab === 'users') loadUsers();
+  };
+
+  // ── Load all dashboard data ──
+  async function loadDashboard() {
+    await Promise.all([loadStats(), loadOrders()]);
+  }
+
+  // ── Load stats ──
+  async function loadStats() {
+    try {
+      const [ordersSnap, productsSnap, sellersSnap] = await Promise.all([
+        getDocs(collection(db, 'orders')),
+        getDocs(collection(db, 'products')),
+        getDocs(collection(db, 'sellerApplications'))
+      ]);
+
+      let totalRevenue = 0;
+      let pendingCount = 0;
+      ordersSnap.forEach(d => {
+        const o = d.data();
+        totalRevenue += o.totals?.total || 0;
+        if (o.status === 'pending') pendingCount++;
+      });
+
+      document.getElementById('stat-total-orders').textContent = ordersSnap.size;
+      document.getElementById('stat-pending').textContent = pendingCount;
+      document.getElementById('stat-products').textContent = productsSnap.size;
+      document.getElementById('stat-revenue').textContent = `Rs. ${(totalRevenue / 1000).toFixed(1)}K`;
+    } catch (err) {
+      console.error('Stats error:', err);
+    }
+  }
+
+  // ── Load orders ──
+  async function loadOrders() {
+    try {
+      const statusFilter = document.getElementById('order-status-filter')?.value || 'all';
+      let q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+      const snap = await getDocs(q);
+
+      const tbody = document.getElementById('orders-table-body');
+      let orders = [];
+      snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+
+      if (statusFilter !== 'all') {
+        orders = orders.filter(o => o.status === statusFilter);
+      }
+
+      if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-brand-muted py-8">No orders found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = orders.map(o => {
+        const statusClass = {
+          pending: 'status-pending', processing: 'status-processing',
+          shipped: 'status-shipped', delivered: 'status-delivered', cancelled: 'status-cancelled'
+        }[o.status] || 'status-pending';
+        const date = o.createdAt?.toDate ? o.createdAt.toDate() : new Date(o.createdAt);
+
+        return `
+          <tr>
+            <td class="font-mono text-xs">#${o.id.slice(-8).toUpperCase()}</td>
+            <td>
+              <p class="font-semibold text-sm">${o.userName || 'Guest'}</p>
+              <p class="text-xs text-brand-muted">${o.userEmail || ''}</p>
+            </td>
+            <td>${o.items?.length || 0} items</td>
+            <td class="font-semibold">${formatPrice(o.totals?.total || 0)}</td>
+            <td><span class="status-badge ${statusClass}">${o.status || 'Pending'}</span></td>
+            <td class="text-xs text-brand-muted">${formatDate(date)}</td>
+            <td>
+              <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs border border-gray-200 rounded-lg px-2 py-1 bg-white focus:outline-none focus:border-brand-blue cursor-pointer">
+                <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pending</option>
+                <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Processing</option>
+                <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    } catch (err) {
+      console.error('Orders load error:', err);
+    }
+  }
+
+  // ── Update order status ──
+  window.updateOrderStatus = async (orderId, status) => {
+    try {
+      await updateDoc(doc(db, 'orders', orderId), { status, updatedAt: serverTimestamp() });
+      showToast(`Order status updated to ${status}`, 'success');
+      loadStats();
+    } catch (err) {
+      console.error('Status update error:', err);
+      showToast('Failed to update status', 'error');
+    }
+  };
+
+  // ── Load products ──
+  async function loadProducts() {
+    try {
+      const snap = await getDocs(collection(db, 'products'));
+      const tbody = document.getElementById('products-table-body');
+
+      if (snap.empty) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-brand-muted py-8">No products in database. Click "Seed Sample Products" to add sample data.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = snap.docs.map(d => {
+        const p = d.data();
+        return `
+          <tr>
+            <td>
+              <p class="font-semibold text-sm">${p.name}</p>
+              <p class="text-xs text-brand-muted">${p.id?.slice(0, 12) || ''}</p>
+            </td>
+            <td>${p.category || '—'}</td>
+            <td class="font-semibold">${formatPrice(p.price)}</td>
+            <td>${p.stock ?? '—'}</td>
+            <td>${p.sellerName || '—'}</td>
+            <td>
+              <button onclick="deleteProduct('${d.id}')" class="text-xs text-red-500 hover:text-red-700 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    } catch (err) {
+      console.error('Products load error:', err);
+    }
+  }
+
+  // ── Seed products ──
+  window.seedProducts = async () => {
+    const btn = document.getElementById('seed-btn');
+    btn.textContent = 'Seeding...';
+    btn.disabled = true;
+
+    try {
+      for (const p of productSeeds) {
+        const { id, ...data } = p;
+        await addDoc(collection(db, 'products'), {
+          ...data,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
+      showToast('Sample products seeded successfully!', 'success');
+      loadProducts();
+      loadStats();
+    } catch (err) {
+      console.error('Seed error:', err);
+      showToast('Failed to seed products', 'error');
+    } finally {
+      btn.textContent = 'Seed Sample Products';
+      btn.disabled = false;
+    }
+  };
+
+  // ── Delete product ──
+  window.deleteProduct = async (id) => {
+    if (!confirm('Are you sure you want to delete this product?')) return;
+    try {
+      const { deleteDoc, doc } = await import('./js/firebase.js');
+      await deleteDoc(doc(db, 'products', id));
+      showToast('Product deleted', 'info');
+      loadProducts();
+      loadStats();
+    } catch (err) {
+      showToast('Failed to delete product', 'error');
+    }
+  };
+
+  // ── Add new product: modal controls ──
+  window.openAddProductModal = () => {
+    const modal = document.getElementById('add-product-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  };
+
+  window.closeAddProductModal = () => {
+    const modal = document.getElementById('add-product-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.getElementById('add-product-form').reset();
+    document.getElementById('new-product-image-preview').classList.add('hidden');
+  };
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const modal = document.getElementById('add-product-modal');
+    if (modal && !modal.classList.contains('hidden')) closeAddProductModal();
+  });
+
+  // ── Add new product: live image preview ──
+  window.previewProductImage = (e) => {
+    const file = e.target.files[0];
+    const previewWrap = document.getElementById('new-product-image-preview');
+    const previewImg = document.getElementById('new-product-image-preview-img');
+    if (!file) {
+      previewWrap.classList.add('hidden');
+      previewImg.src = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      previewImg.src = ev.target.result;
+      previewWrap.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // ── Add new product: submit handler ──
+  // Firebase Storage helpers (`storage`, `ref`, `uploadBytes`, `getDownloadURL`) are pulled
+  // from './js/firebase.js' via a DYNAMIC import below — the same pattern deleteProduct above
+  // already uses for `deleteDoc`. This is deliberate: a dynamic import() resolves missing named
+  // exports to `undefined` instead of throwing, so if js/firebase.js doesn't export Storage
+  // helpers yet, this feature fails gracefully with a toast instead of breaking the rest of
+  // this page (orders, users, admin guard, logout, etc. all stay unaffected either way).
+  //
+  // If js/firebase.js doesn't export these yet, add this alongside its existing Firestore
+  // exports, using the SAME Firebase SDK version/CDN URL already used there:
+  //
+  //   import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/<version>/firebase-storage.js';
+  //   export const storage = getStorage(app);
+  //   export { ref, uploadBytes, getDownloadURL };
+  window.handleAddProduct = async (e) => {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('add-product-submit-btn');
+    const originalLabel = submitBtn.textContent;
+
+    const name = document.getElementById('new-product-name').value.trim();
+    const description = document.getElementById('new-product-description').value.trim();
+    const price = parseFloat(document.getElementById('new-product-price').value);
+    const category = document.getElementById('new-product-category').value;
+    const stock = parseInt(document.getElementById('new-product-stock').value, 10);
+    const imageFile = document.getElementById('new-product-image').files[0];
+
+    if (!name || !description || !category || !imageFile || isNaN(price) || isNaN(stock)) {
+      showToast('Please fill in all fields and choose an image.', 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Uploading...';
+
+    try {
+      const { storage, ref, uploadBytes, getDownloadURL } = await import('./js/firebase.js');
+      if (!storage || !ref || !uploadBytes || !getDownloadURL) {
+        throw new Error('MISSING_STORAGE_EXPORTS');
+      }
+
+      // Unique id for the storage folder so multiple products never collide.
+      const uniqueId = crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      const safeFileName = imageFile.name.replace(/\s+/g, '_');
+
+      const imageRef = ref(storage, `/products/${uniqueId}/${safeFileName}`);
+      await uploadBytes(imageRef, imageFile);
+      const imageUrl = await getDownloadURL(imageRef);
+
+      await addDoc(collection(db, 'products'), {
+        name,
+        description,
+        price,
+        category,
+        stock,
+        imageUrl,
+        createdAt: serverTimestamp()
+      });
+
+      showToast('Product added successfully!', 'success');
+      closeAddProductModal();
+      loadProducts();
+      loadStats();
+    } catch (err) {
+      console.error('Add product error:', err);
+      if (err?.message === 'MISSING_STORAGE_EXPORTS') {
+        showToast('Storage not configured — see comment above handleAddProduct in the source.', 'error');
+      } else {
+        showToast('Failed to add product', 'error');
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  };
+
+  // ── Load seller applications ──
+  async function loadSellerApps() {
+    try {
+      const q = query(collection(db, 'sellerApplications'), orderBy('createdAt', 'desc'));
+      const snap = await getDocs(q);
+      const tbody = document.getElementById('sellers-table-body');
+
+      if (snap.empty) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-brand-muted py-8">No seller applications yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = snap.docs.map(d => {
+        const s = d.data();
+        const date = s.createdAt?.toDate ? s.createdAt.toDate() : new Date(s.createdAt);
+        const statusClass = {
+          pending: 'status-pending',
+          approved: 'status-delivered',
+          rejected: 'status-cancelled'
+        }[s.status] || 'status-pending';
+
+        return `
+          <tr>
+            <td class="font-semibold text-sm">${s.businessName || '—'}</td>
+            <td class="text-xs">${s.email || '—'}</td>
+            <td>${s.category || '—'}</td>
+            <td>${s.district || '—'}</td>
+            <td><span class="status-badge ${statusClass}">${s.status || 'Pending'}</span></td>
+            <td class="text-xs text-brand-muted">${formatDate(date)}</td>
+            <td>
+              ${s.status === 'pending' ? `
+                <button onclick="updateSellerStatus('${d.id}', 'approved')" class="text-xs text-green-600 hover:text-green-800 font-semibold mr-2">Approve</button>
+                <button onclick="updateSellerStatus('${d.id}', 'rejected')" class="text-xs text-red-500 hover:text-red-700 font-semibold">Reject</button>
+              ` : '<span class="text-xs text-brand-muted">—</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    } catch (err) {
+      console.error('Seller apps error:', err);
+    }
+  }
+
+  // ── Update seller status ──
+  window.updateSellerStatus = async (id, status) => {
+    try {
+      await updateDoc(doc(db, 'sellerApplications', id), { status, updatedAt: serverTimestamp() });
+      showToast(`Seller application ${status}`, 'success');
+      loadSellerApps();
+    } catch (err) {
+      showToast('Failed to update', 'error');
+    }
+  };
+
+  // ── Load users ──
+  async function loadUsers() {
+    try {
+      const snap = await getDocs(collection(db, 'users'));
+      const tbody = document.getElementById('users-table-body');
+
+      if (snap.empty) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-brand-muted py-8">No users found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = snap.docs.map(d => {
+        const u = d.data();
+        const date = u.createdAt?.toDate ? u.createdAt.toDate() : new Date(u.createdAt || Date.now());
+        return `
+          <tr>
+            <td>
+              <p class="font-semibold text-sm">${u.displayName || '—'}</p>
+            </td>
+            <td class="text-xs">${u.email || '—'}</td>
+            <td><span class="status-badge ${u.role === 'admin' ? 'status-processing' : 'status-delivered'}">${u.role || 'customer'}</span></td>
+            <td class="text-xs text-brand-muted">${formatDate(date)}</td>
+          </tr>
+        `;
+      }).join('');
+    } catch (err) {
+      console.error('Users load error:', err);
+    }
+  }
+
+  // ── Logout ──
+  window.handleLogout = async () => {
+    try { await logoutUser(); } catch (err) { showToast('Failed to sign out', 'error'); }
+  };
+
+  // ── Price formatter ──
+  function formatPrice(price) {
+    const num = typeof price === 'string' ? parseFloat(price.replace(/[^0-9.]/g, '')) : price;
+    if (isNaN(num)) return 'Rs. ---';
+    return `Rs. ${num.toLocaleString('en-LK', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+  }
+</script>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
